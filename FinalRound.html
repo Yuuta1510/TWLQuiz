@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Weakest Link</title>
+
+<style>
+@font-face {
+    font-family: "TWLFont";
+    src: url("TWLFont4.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+body {
+    margin: 0;
+    background: transparent;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.8s ease;
+}
+
+#bgCamera {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: 0;   /* nền */
+}
+
+#ui {
+    position: relative;
+    z-index: 1;   /* UI nằm trên */
+    transition: opacity 0.8s ease;
+}
+#ui.fade-out {
+    opacity: 0;
+}
+/* ===== WRAPPER ===== */
+.wrapper {
+    display: flex;
+    gap: 6vw;
+    transform: translateY(6px);
+}
+.left {
+    transform: translateX(-480px);
+}
+
+.right {
+    transform: translateX(480px); /* 👈 dịch sang phải */
+}
+
+/* ===== COLUMN ===== */
+.column {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+
+    gap: 0px; /* 👈 chiều cao toàn cột */
+    justify-content: space-between; /* 🔥 khoảng cách đều tuyệt đối */
+    transition: filter 1s;
+}
+
+/* ===== BAR ===== */
+/* trạng thái ban đầu */
+.bar {
+    transform: scale(0);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* khi hiện */
+.bar.show {
+    transform: scale(1);
+    transition: transform 0.7s ease;
+}
+
+.bar.pop {
+    transform: scale(1.2);
+    transition: transform 1s ease-out;
+}
+
+/* ===== ẢNH ===== */
+.bar img {
+    width: 120%;
+    height: auto;
+    display: block;
+}
+.column .bar:first-child img {
+    width: 100%;
+}
+
+.bar img.pop {
+    animation: popAnim 1s ease-out;
+}
+
+@keyframes popAnim {
+    0%   { transform: scale(1, 1); }
+    10%  { transform: scale(1.2, 1.2); }
+    100% { transform: scale(1, 1); }
+}
+.bar span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    transform: translateY(-50%);
+    transform-origin: center;
+    color: white;
+    font-family: "TWLFont";
+    font-size: 48px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1;
+    white-space: nowrap;
+    pointer-events: none;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.75);
+    z-index: 2;
+    transition: transform 1000ms ease-out;
+}
+.bar span2 {
+    position: absolute;
+    left: 0;
+    top: 45%;
+    width: 100%;
+    transform: translateY(-50%);
+    transform-origin: center;
+    color: white;
+    font-family: "TWLFont";
+    font-size: 36px;
+    font-weight: normal;
+    text-align: center;
+    line-height: 1;
+    white-space: nowrap;
+    pointer-events: none;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.75);
+    z-index: 2;
+    transition: transform 1000ms ease-out;
+}
+
+.bar .value {
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    font-size: 42px;
+    font-weight: bold;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+}
+
+/* NAME (chữ trong bar Black2.png) */
+.name {
+    top: 25%;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* ===== SIZE TỪNG BAR ===== */
+/* (nhớ: column-reverse → nth-child(1) là dưới cùng) */
+
+.column .bar:nth-child(1) { width: 12vw; } /* Black */
+.column .bar:not(:nth-child(1)) { width: 7vw; }
+
+/* làm tối cột */
+.dim {
+    filter: brightness(50%); /* 👈 tối 30% */
+    transition: filter 1s ease;
+}
+
+.overlay {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    transform-origin: center;
+    opacity: 0;
+    transition: transform 200ms ease-out;
+    z-index: 5;
+}
+@keyframes quesZoom {
+    0% {
+        transform: translateX(-50%) scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-50%) scale(1);
+        opacity: 1;
+    }
+}
+/* FADE OUT */
+@keyframes quesFadeOut {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+.overlay.show {
+    animation: quesZoom 0.3s ease-out forwards;
+}
+/* fade out */
+.overlay.fadeOut {
+    animation: quesFadeOut 0.5s ease forwards;
+}
+#quesBar {
+    top: 75%;
+    width: clamp(500px, 50vw, 900px);
+    transition: opacity 0.5s ease;
+}
+
+.overlay img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+#quesText {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    transform: translate(-50%, -50%);
+    width: 750px;
+    height: 200px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    line-height: 1;
+    color: white;
+    overflow: hidden;
+    font-size: 36px;
+    font-family: "TWLFont";
+    z-index: 12;
+}
+
+.inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: center;
+    white-space: nowrap;
+}
+
+.line {
+    white-space: nowrap;
+}
+#quesBar.show {
+    transform: translateX(-50%) scale(1);
+    transition: transform 0.3s ease-out;
+}
+
+#quesBar.hidden-opacity {
+    opacity: 0;
+}
+
+
+/*PANEL*/
+.panel {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.panel.hidden {
+    display: none;
+}
+
+.panelBox {
+    background: #e2e2e2;
+    padding: 30px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    font-family: "UTM Avo";
+    font-weight: bold;
+    gap: 15px;
+    width: 300px;
+}
+
+.panelBox input {
+    padding: 10px;
+    font-size: 16px;
+    font-family: "UTM Avo";
+    font-weight: bold;
+}
+
+.panelBox button {
+    padding: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+<div id="ui">
+    <div class="wrapper">
+
+        <div class="wrapper">
+            <div class="column left"></div>
+            
+            <div class="column right"></div>
+        </div>
+    </div>
+    <div id="quesBar" class="overlay hidden">
+        <img src="Graphics/QuesBar.png">
+        <div id="quesText"></div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="Final.js"></script>
+</body>
+</html>

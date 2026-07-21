@@ -1,0 +1,1818 @@
+{
+  "config": {
+    "numOfPlayers": 8,
+    "playerNames": [
+      "Player 1",
+      "Player 2",
+      "Player 3",
+      "Player 4",
+      "Player 5",
+      "Player 6",
+      "Player 7",
+      "Player 8",
+      "Player 9"
+    ],
+    "playerStatus": [
+      "alive",
+      "alive",
+      "alive",
+      "alive",
+      "alive",
+      "alive",
+      "alive",
+      "alive",
+      "alive"
+    ],
+    "playerStats": [
+      {
+        "correct": 25,
+        "total": 26,
+        "money": 25000,
+        "time": 17.241599999666214,
+        "chainScore": 108,
+        "maxScore": 126,
+        "vote": 0
+      },
+      {
+        "correct": 0,
+        "total": 0,
+        "money": 0,
+        "time": 0,
+        "chainScore": 0,
+        "maxScore": 0,
+        "vote": 0
+      },
+      {
+        "correct": 0,
+        "total": 0,
+        "money": 0,
+        "time": 0,
+        "chainScore": 0,
+        "maxScore": 0,
+        "vote": 0
+      },
+      {
+        "correct": 0,
+        "total": 0,
+        "money": 0,
+        "time": 0,
+        "chainScore": 0,
+        "maxScore": 0,
+        "vote": 0
+      },
+      {
+        "correct": 0,
+        "total": 0,
+        "money": 0,
+        "time": 0,
+        "chainScore": 0,
+        "maxScore": 0,
+        "vote": 0
+      },
+      {
+        "correct": 0,
+        "total": 0,
+        "money": 0,
+        "time": 0,
+        "chainScore": 0,
+        "maxScore": 0,
+        "vote": 0
+      },
+      {
+        "correct": 0,
+        "total": 0,
+        "money": 0,
+        "time": 0,
+        "chainScore": 0,
+        "maxScore": 0,
+        "vote": 0
+      },
+      {
+        "correct": 0,
+        "total": 0,
+        "money": 0,
+        "time": 0,
+        "chainScore": 0,
+        "maxScore": 0,
+        "vote": 0
+      }
+    ],
+    "currentRound": 0,
+    "totalBank": 51000,
+    "bank": 25000,
+    "prefix": "",
+    "suffix": " $A",
+    "screen": "game",
+    "finalMaxTurn": 5,
+    "finalPlayer1": "PLAYER 1",
+    "finalPlayer2": "PLAYER 2",
+    "rounds": [
+      {
+        "time": 150,
+        "values": [
+          0,
+          1000,
+          2000,
+          3000,
+          4000,
+          5000,
+          7500,
+          10000,
+          25000,
+          50000
+        ]
+      },
+      {
+        "time": 140,
+        "values": [
+          0,
+          1000,
+          2500,
+          5000,
+          7500,
+          10000,
+          15000,
+          25000,
+          50000,
+          100000
+        ]
+      },
+      {
+        "time": 130,
+        "values": [
+          0,
+          1000,
+          2500,
+          5000,
+          7500,
+          10000,
+          25000,
+          50000,
+          75000,
+          150000
+        ]
+      },
+      {
+        "time": 120,
+        "values": [
+          0,
+          2500,
+          5000,
+          7500,
+          10000,
+          25000,
+          50000,
+          75000,
+          100000,
+          250000
+        ]
+      },
+      {
+        "time": 110,
+        "values": [
+          0,
+          2500,
+          5000,
+          10000,
+          25000,
+          50000,
+          75000,
+          100000,
+          250000,
+          500000
+        ]
+      },
+      {
+        "time": 100,
+        "values": [
+          0,
+          2500,
+          5000,
+          10000,
+          25000,
+          50000,
+          100000,
+          250000,
+          500000,
+          1000000
+        ]
+      },
+      {
+        "time": 90,
+        "values": [
+          0,
+          5000,
+          10000,
+          25000,
+          50000,
+          100000,
+          250000,
+          500000,
+          1000000,
+          2500000
+        ]
+      },
+      {
+        "time": 90,
+        "values": [
+          0,
+          10000,
+          25000,
+          50000,
+          100000,
+          250000,
+          500000,
+          1000000,
+          2500000,
+          5000000
+        ]
+      }
+    ],
+    "autoBank": false,
+    "limitCash": true,
+    "currentPlayer": 0,
+    "nextPlayer": 1,
+    "totalQuestions": 26,
+    "totalCorrect": 25
+  },
+  "chain": "0",
+  "controller_action": "s",
+  "curQPlayer": "4",
+  "currentPlayer": "0",
+  "currentQ": "0",
+  "currentQuestion": "{\"q\":\"Tên của học viện dành cho các Umamusume là gì\",\"a\":\"Tracen\",\"index\":2}",
+  "currentRound": "0",
+  "leftCorrect": "0",
+  "leftNums": [
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "rightCorrect": "0",
+  "rightNums": [
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "roundSD": "5",
+  "showStatsBoard": "true",
+  "timeLeft": "146",
+  "questionsData": {
+    "1": {
+      "q": "Điền từ còn thiếu vào câu hát sau: \"Hashire, hashire, ...\" [img: Anh1.png]",
+      "a": "Uma Musume"
+    },
+    "2": {
+      "q": "Tên của học viện dành cho các Umamusume là gì",
+      "a": "Tracen"
+    },
+    "3": {
+      "q": "Tính trên bản quốc tế, hiện tại trò chơi có bao nhiêu chế độ huấn luyện (career scenarios) khả dụng?",
+      "a": "3"
+    },
+    "4": {
+      "q": "Vật phẩm nào trong trò chơi có tác dụng giúp cho người chơi thực hiện lại cuộc đua nếu kết quả không mong muốn?",
+      "a": "Đồng hồ báo thức"
+    },
+    "5": {
+      "q": "Đâu không phải tên của một trong các chỉ số của một mã nương: Speed, Strong, Stamina, Wit?",
+      "a": "Strong"
+    },
+    "6": {
+      "q": "Mã nương nào trong Umamusume nổi tiếng với việc thua 113 cuộc đua và không thắng cuộc nào trong suốt sự nghiệp của mình?",
+      "a": "Haru Urara"
+    },
+    "7": {
+      "q": "Câu hỏi số 7 vòng 1",
+      "a": "Đáp án số 7 vòng 1"
+    },
+    "8": {
+      "q": "Câu hỏi số 8 vòng 1",
+      "a": "Đáp án số 8 vòng 1"
+    },
+    "9": {
+      "q": "Câu hỏi số 9 vòng 1",
+      "a": "Đáp án số 9 vòng 1"
+    },
+    "10": {
+      "q": "Câu hỏi số 10 vòng 1",
+      "a": "Đáp án số 10 vòng 1"
+    },
+    "11": {
+      "q": "Câu hỏi số 11 vòng 1",
+      "a": "Đáp án số 11 vòng 1"
+    },
+    "12": {
+      "q": "Câu hỏi số 12 vòng 1",
+      "a": "Đáp án số 12 vòng 1"
+    },
+    "13": {
+      "q": "Câu hỏi số 13 vòng 1",
+      "a": "Đáp án số 13 vòng 1"
+    },
+    "14": {
+      "q": "Câu hỏi số 14 vòng 1",
+      "a": "Đáp án số 14 vòng 1"
+    },
+    "15": {
+      "q": "Câu hỏi số 15 vòng 1",
+      "a": "Đáp án số 15 vòng 1"
+    },
+    "16": {
+      "q": "Câu hỏi số 16 vòng 1",
+      "a": "Đáp án số 16 vòng 1"
+    },
+    "17": {
+      "q": "Câu hỏi số 17 vòng 1",
+      "a": "Đáp án số 17 vòng 1"
+    },
+    "18": {
+      "q": "Câu hỏi số 18 vòng 1",
+      "a": "Đáp án số 18 vòng 1"
+    },
+    "19": {
+      "q": "Câu hỏi số 19 vòng 1",
+      "a": "Đáp án số 19 vòng 1"
+    },
+    "20": {
+      "q": "Câu hỏi số 20 vòng 1",
+      "a": "Đáp án số 20 vòng 1"
+    },
+    "21": {
+      "q": "Câu hỏi số 21 vòng 1",
+      "a": "Đáp án số 21 vòng 1"
+    },
+    "22": {
+      "q": "Câu hỏi số 22 vòng 1",
+      "a": "Đáp án số 22 vòng 1"
+    },
+    "23": {
+      "q": "Câu hỏi số 23 vòng 1",
+      "a": "Đáp án số 23 vòng 1"
+    },
+    "24": {
+      "q": "Câu hỏi số 24 vòng 1",
+      "a": "Đáp án số 24 vòng 1"
+    },
+    "25": {
+      "q": "Câu hỏi số 25 vòng 1",
+      "a": "Đáp án số 25 vòng 1"
+    },
+    "26": {
+      "q": "Câu hỏi số 26 vòng 1",
+      "a": "Đáp án số 26 vòng 1"
+    },
+    "27": {
+      "q": "Câu hỏi số 27 vòng 1",
+      "a": "Đáp án số 27 vòng 1"
+    },
+    "28": {
+      "q": "Câu hỏi số 28 vòng 1",
+      "a": "Đáp án số 28 vòng 1"
+    },
+    "29": {
+      "q": "Câu hỏi số 29 vòng 1",
+      "a": "Đáp án số 29 vòng 1"
+    },
+    "30": {
+      "q": "Câu hỏi số 30 vòng 1",
+      "a": "Đáp án số 30 vòng 1"
+    },
+    "31": {
+      "q": "Câu hỏi số 31 vòng 1",
+      "a": "Đáp án số 31 vòng 1"
+    },
+    "32": {
+      "q": "Câu hỏi số 32 vòng 1",
+      "a": "Đáp án số 32 vòng 1"
+    },
+    "33": {
+      "q": "Câu hỏi số 33 vòng 1",
+      "a": "Đáp án số 33 vòng 1"
+    },
+    "34": {
+      "q": "Câu hỏi số 34 vòng 1",
+      "a": "Đáp án số 34 vòng 1"
+    },
+    "35": {
+      "q": "Câu hỏi số 35 vòng 1",
+      "a": "Đáp án số 35 vòng 1"
+    },
+    "36": {
+      "q": "Câu hỏi số 36 vòng 1",
+      "a": "Đáp án số 36 vòng 1"
+    },
+    "37": {
+      "q": "Khi người chơi chọn chế độ Unity Cup, họ sẽ phải huấn luyện đội mã nương của mình để đánh bại đội mã nương nào?",
+      "a": "Zenith"
+    },
+    "38": {
+      "q": "Agnes Tachyon là mã nương đã xuất hiện trong meme nổi tiếng \"Low Cortisol\" hồi đầu năm nay. Trang phục thi đấu của cô ấy có bao gồm vật thể gì?",
+      "a": "Ống nghiệm"
+    },
+    "39": {
+      "q": "Từ \"Arima\" trong tên của giải đua Arima Kinen được lấy từ điều gì?",
+      "a": "Tên một chính trị gia"
+    },
+    "40": {
+      "q": "Trong bộ anime, Vodka và Daiwa Scarlet là 2 người bạn, nhưng cũng là đối thủ của nhau ở ngoài đời thực. Ngoài ra cả hai cũng từng có một đối thủ chung ngoài đời dù không thể đánh bại cả hai, đó là ai?",
+      "a": "Aston Machan"
+    },
+    "41": {
+      "q": "Câu hỏi số 5 vòng 2",
+      "a": "Đáp án số 5 vòng 2"
+    },
+    "42": {
+      "q": "Câu hỏi số 6 vòng 2",
+      "a": "Đáp án số 6 vòng 2"
+    },
+    "43": {
+      "q": "Câu hỏi số 7 vòng 2",
+      "a": "Đáp án số 7 vòng 2"
+    },
+    "44": {
+      "q": "Câu hỏi số 8 vòng 2",
+      "a": "Đáp án số 8 vòng 2"
+    },
+    "45": {
+      "q": "Câu hỏi số 9 vòng 2",
+      "a": "Đáp án số 9 vòng 2"
+    },
+    "46": {
+      "q": "Câu hỏi số 10 vòng 2",
+      "a": "Đáp án số 10 vòng 2"
+    },
+    "47": {
+      "q": "Câu hỏi số 11 vòng 2",
+      "a": "Đáp án số 11 vòng 2"
+    },
+    "48": {
+      "q": "Câu hỏi số 12 vòng 2",
+      "a": "Đáp án số 12 vòng 2"
+    },
+    "49": {
+      "q": "Câu hỏi số 13 vòng 2",
+      "a": "Đáp án số 13 vòng 2"
+    },
+    "50": {
+      "q": "Câu hỏi số 14 vòng 2",
+      "a": "Đáp án số 14 vòng 2"
+    },
+    "51": {
+      "q": "Câu hỏi số 15 vòng 2",
+      "a": "Đáp án số 15 vòng 2"
+    },
+    "52": {
+      "q": "Câu hỏi số 16 vòng 2",
+      "a": "Đáp án số 16 vòng 2"
+    },
+    "53": {
+      "q": "Câu hỏi số 17 vòng 2",
+      "a": "Đáp án số 17 vòng 2"
+    },
+    "54": {
+      "q": "Câu hỏi số 18 vòng 2",
+      "a": "Đáp án số 18 vòng 2"
+    },
+    "55": {
+      "q": "Câu hỏi số 19 vòng 2",
+      "a": "Đáp án số 19 vòng 2"
+    },
+    "56": {
+      "q": "Câu hỏi số 20 vòng 2",
+      "a": "Đáp án số 20 vòng 2"
+    },
+    "57": {
+      "q": "Câu hỏi số 21 vòng 2",
+      "a": "Đáp án số 21 vòng 2"
+    },
+    "58": {
+      "q": "Câu hỏi số 22 vòng 2",
+      "a": "Đáp án số 22 vòng 2"
+    },
+    "59": {
+      "q": "Câu hỏi số 23 vòng 2",
+      "a": "Đáp án số 23 vòng 2"
+    },
+    "60": {
+      "q": "Câu hỏi số 24 vòng 2",
+      "a": "Đáp án số 24 vòng 2"
+    },
+    "61": {
+      "q": "Câu hỏi số 25 vòng 2",
+      "a": "Đáp án số 25 vòng 2"
+    },
+    "62": {
+      "q": "Câu hỏi số 26 vòng 2",
+      "a": "Đáp án số 26 vòng 2"
+    },
+    "63": {
+      "q": "Câu hỏi số 27 vòng 2",
+      "a": "Đáp án số 27 vòng 2"
+    },
+    "64": {
+      "q": "Câu hỏi số 28 vòng 2",
+      "a": "Đáp án số 28 vòng 2"
+    },
+    "65": {
+      "q": "Câu hỏi số 29 vòng 2",
+      "a": "Đáp án số 29 vòng 2"
+    },
+    "66": {
+      "q": "Câu hỏi số 30 vòng 2",
+      "a": "Đáp án số 30 vòng 2"
+    },
+    "67": {
+      "q": "Câu hỏi số 31 vòng 2",
+      "a": "Đáp án số 31 vòng 2"
+    },
+    "68": {
+      "q": "Câu hỏi số 32 vòng 2",
+      "a": "Đáp án số 32 vòng 2"
+    },
+    "69": {
+      "q": "Câu hỏi số 33 vòng 2",
+      "a": "Đáp án số 33 vòng 2"
+    },
+    "70": {
+      "q": "Câu hỏi số 34 vòng 2",
+      "a": "Đáp án số 34 vòng 2"
+    },
+    "71": {
+      "q": "Câu hỏi số 35 vòng 2",
+      "a": "Đáp án số 35 vòng 2"
+    },
+    "72": {
+      "q": "Câu hỏi số 36 vòng 2",
+      "a": "Đáp án số 36 vòng 2"
+    },
+    "73": {
+      "q": "Câu hỏi số 1 vòng 3",
+      "a": "Đáp án số 1 vòng 3"
+    },
+    "74": {
+      "q": "Câu hỏi số 2 vòng 3",
+      "a": "Đáp án số 2 vòng 3"
+    },
+    "75": {
+      "q": "Câu hỏi số 3 vòng 3",
+      "a": "Đáp án số 3 vòng 3"
+    },
+    "76": {
+      "q": "Câu hỏi số 4 vòng 3",
+      "a": "Đáp án số 4 vòng 3"
+    },
+    "77": {
+      "q": "Câu hỏi số 5 vòng 3",
+      "a": "Đáp án số 5 vòng 3"
+    },
+    "78": {
+      "q": "Câu hỏi số 6 vòng 3",
+      "a": "Đáp án số 6 vòng 3"
+    },
+    "79": {
+      "q": "Câu hỏi số 7 vòng 3",
+      "a": "Đáp án số 7 vòng 3"
+    },
+    "80": {
+      "q": "Câu hỏi số 8 vòng 3",
+      "a": "Đáp án số 8 vòng 3"
+    },
+    "81": {
+      "q": "Câu hỏi số 9 vòng 3",
+      "a": "Đáp án số 9 vòng 3"
+    },
+    "82": {
+      "q": "Câu hỏi số 10 vòng 3",
+      "a": "Đáp án số 10 vòng 3"
+    },
+    "83": {
+      "q": "Câu hỏi số 11 vòng 3",
+      "a": "Đáp án số 11 vòng 3"
+    },
+    "84": {
+      "q": "Câu hỏi số 12 vòng 3",
+      "a": "Đáp án số 12 vòng 3"
+    },
+    "85": {
+      "q": "Câu hỏi số 13 vòng 3",
+      "a": "Đáp án số 13 vòng 3"
+    },
+    "86": {
+      "q": "Câu hỏi số 14 vòng 3",
+      "a": "Đáp án số 14 vòng 3"
+    },
+    "87": {
+      "q": "Câu hỏi số 15 vòng 3",
+      "a": "Đáp án số 15 vòng 3"
+    },
+    "88": {
+      "q": "Câu hỏi số 16 vòng 3",
+      "a": "Đáp án số 16 vòng 3"
+    },
+    "89": {
+      "q": "Câu hỏi số 17 vòng 3",
+      "a": "Đáp án số 17 vòng 3"
+    },
+    "90": {
+      "q": "Câu hỏi số 18 vòng 3",
+      "a": "Đáp án số 18 vòng 3"
+    },
+    "91": {
+      "q": "Câu hỏi số 19 vòng 3",
+      "a": "Đáp án số 19 vòng 3"
+    },
+    "92": {
+      "q": "Câu hỏi số 20 vòng 3",
+      "a": "Đáp án số 20 vòng 3"
+    },
+    "93": {
+      "q": "Câu hỏi số 21 vòng 3",
+      "a": "Đáp án số 21 vòng 3"
+    },
+    "94": {
+      "q": "Câu hỏi số 22 vòng 3",
+      "a": "Đáp án số 22 vòng 3"
+    },
+    "95": {
+      "q": "Câu hỏi số 23 vòng 3",
+      "a": "Đáp án số 23 vòng 3"
+    },
+    "96": {
+      "q": "Câu hỏi số 24 vòng 3",
+      "a": "Đáp án số 24 vòng 3"
+    },
+    "97": {
+      "q": "Câu hỏi số 25 vòng 3",
+      "a": "Đáp án số 25 vòng 3"
+    },
+    "98": {
+      "q": "Câu hỏi số 26 vòng 3",
+      "a": "Đáp án số 26 vòng 3"
+    },
+    "99": {
+      "q": "Câu hỏi số 27 vòng 3",
+      "a": "Đáp án số 27 vòng 3"
+    },
+    "100": {
+      "q": "Câu hỏi số 28 vòng 3",
+      "a": "Đáp án số 28 vòng 3"
+    },
+    "101": {
+      "q": "Câu hỏi số 29 vòng 3",
+      "a": "Đáp án số 29 vòng 3"
+    },
+    "102": {
+      "q": "Câu hỏi số 30 vòng 3",
+      "a": "Đáp án số 30 vòng 3"
+    },
+    "103": {
+      "q": "Câu hỏi số 31 vòng 3",
+      "a": "Đáp án số 31 vòng 3"
+    },
+    "104": {
+      "q": "Câu hỏi số 32 vòng 3",
+      "a": "Đáp án số 32 vòng 3"
+    },
+    "105": {
+      "q": "Câu hỏi số 33 vòng 3",
+      "a": "Đáp án số 33 vòng 3"
+    },
+    "106": {
+      "q": "Câu hỏi số 34 vòng 3",
+      "a": "Đáp án số 34 vòng 3"
+    },
+    "107": {
+      "q": "Câu hỏi số 35 vòng 3",
+      "a": "Đáp án số 35 vòng 3"
+    },
+    "108": {
+      "q": "Câu hỏi số 36 vòng 3",
+      "a": "Đáp án số 36 vòng 3"
+    },
+    "109": {
+      "q": "Câu hỏi số 1 vòng 4",
+      "a": "Đáp án số 1 vòng 4"
+    },
+    "110": {
+      "q": "Câu hỏi số 2 vòng 4",
+      "a": "Đáp án số 2 vòng 4"
+    },
+    "111": {
+      "q": "Câu hỏi số 3 vòng 4",
+      "a": "Đáp án số 3 vòng 4"
+    },
+    "112": {
+      "q": "Câu hỏi số 4 vòng 4",
+      "a": "Đáp án số 4 vòng 4"
+    },
+    "113": {
+      "q": "Câu hỏi số 5 vòng 4",
+      "a": "Đáp án số 5 vòng 4"
+    },
+    "114": {
+      "q": "Câu hỏi số 6 vòng 4",
+      "a": "Đáp án số 6 vòng 4"
+    },
+    "115": {
+      "q": "Câu hỏi số 7 vòng 4",
+      "a": "Đáp án số 7 vòng 4"
+    },
+    "116": {
+      "q": "Câu hỏi số 8 vòng 4",
+      "a": "Đáp án số 8 vòng 4"
+    },
+    "117": {
+      "q": "Câu hỏi số 9 vòng 4",
+      "a": "Đáp án số 9 vòng 4"
+    },
+    "118": {
+      "q": "Câu hỏi số 10 vòng 4",
+      "a": "Đáp án số 10 vòng 4"
+    },
+    "119": {
+      "q": "Câu hỏi số 11 vòng 4",
+      "a": "Đáp án số 11 vòng 4"
+    },
+    "120": {
+      "q": "Câu hỏi số 12 vòng 4",
+      "a": "Đáp án số 12 vòng 4"
+    },
+    "121": {
+      "q": "Câu hỏi số 13 vòng 4",
+      "a": "Đáp án số 13 vòng 4"
+    },
+    "122": {
+      "q": "Câu hỏi số 14 vòng 4",
+      "a": "Đáp án số 14 vòng 4"
+    },
+    "123": {
+      "q": "Câu hỏi số 15 vòng 4",
+      "a": "Đáp án số 15 vòng 4"
+    },
+    "124": {
+      "q": "Câu hỏi số 16 vòng 4",
+      "a": "Đáp án số 16 vòng 4"
+    },
+    "125": {
+      "q": "Câu hỏi số 17 vòng 4",
+      "a": "Đáp án số 17 vòng 4"
+    },
+    "126": {
+      "q": "Câu hỏi số 18 vòng 4",
+      "a": "Đáp án số 18 vòng 4"
+    },
+    "127": {
+      "q": "Câu hỏi số 19 vòng 4",
+      "a": "Đáp án số 19 vòng 4"
+    },
+    "128": {
+      "q": "Câu hỏi số 20 vòng 4",
+      "a": "Đáp án số 20 vòng 4"
+    },
+    "129": {
+      "q": "Câu hỏi số 21 vòng 4",
+      "a": "Đáp án số 21 vòng 4"
+    },
+    "130": {
+      "q": "Câu hỏi số 22 vòng 4",
+      "a": "Đáp án số 22 vòng 4"
+    },
+    "131": {
+      "q": "Câu hỏi số 23 vòng 4",
+      "a": "Đáp án số 23 vòng 4"
+    },
+    "132": {
+      "q": "Câu hỏi số 24 vòng 4",
+      "a": "Đáp án số 24 vòng 4"
+    },
+    "133": {
+      "q": "Câu hỏi số 25 vòng 4",
+      "a": "Đáp án số 25 vòng 4"
+    },
+    "134": {
+      "q": "Câu hỏi số 26 vòng 4",
+      "a": "Đáp án số 26 vòng 4"
+    },
+    "135": {
+      "q": "Câu hỏi số 27 vòng 4",
+      "a": "Đáp án số 27 vòng 4"
+    },
+    "136": {
+      "q": "Câu hỏi số 28 vòng 4",
+      "a": "Đáp án số 28 vòng 4"
+    },
+    "137": {
+      "q": "Câu hỏi số 29 vòng 4",
+      "a": "Đáp án số 29 vòng 4"
+    },
+    "138": {
+      "q": "Câu hỏi số 30 vòng 4",
+      "a": "Đáp án số 30 vòng 4"
+    },
+    "139": {
+      "q": "Câu hỏi số 31 vòng 4",
+      "a": "Đáp án số 31 vòng 4"
+    },
+    "140": {
+      "q": "Câu hỏi số 32 vòng 4",
+      "a": "Đáp án số 32 vòng 4"
+    },
+    "141": {
+      "q": "Câu hỏi số 33 vòng 4",
+      "a": "Đáp án số 33 vòng 4"
+    },
+    "142": {
+      "q": "Câu hỏi số 34 vòng 4",
+      "a": "Đáp án số 34 vòng 4"
+    },
+    "143": {
+      "q": "Câu hỏi số 35 vòng 4",
+      "a": "Đáp án số 35 vòng 4"
+    },
+    "144": {
+      "q": "Câu hỏi số 36 vòng 4",
+      "a": "Đáp án số 36 vòng 4"
+    },
+    "145": {
+      "q": "Câu hỏi số 1 vòng 5",
+      "a": "Đáp án số 1 vòng 5"
+    },
+    "146": {
+      "q": "Câu hỏi số 2 vòng 5",
+      "a": "Đáp án số 2 vòng 5"
+    },
+    "147": {
+      "q": "Câu hỏi số 3 vòng 5",
+      "a": "Đáp án số 3 vòng 5"
+    },
+    "148": {
+      "q": "Câu hỏi số 4 vòng 5",
+      "a": "Đáp án số 4 vòng 5"
+    },
+    "149": {
+      "q": "Câu hỏi số 5 vòng 5",
+      "a": "Đáp án số 5 vòng 5"
+    },
+    "150": {
+      "q": "Câu hỏi số 6 vòng 5",
+      "a": "Đáp án số 6 vòng 5"
+    },
+    "151": {
+      "q": "Câu hỏi số 7 vòng 5",
+      "a": "Đáp án số 7 vòng 5"
+    },
+    "152": {
+      "q": "Câu hỏi số 8 vòng 5",
+      "a": "Đáp án số 8 vòng 5"
+    },
+    "153": {
+      "q": "Câu hỏi số 9 vòng 5",
+      "a": "Đáp án số 9 vòng 5"
+    },
+    "154": {
+      "q": "Câu hỏi số 10 vòng 5",
+      "a": "Đáp án số 10 vòng 5"
+    },
+    "155": {
+      "q": "Câu hỏi số 11 vòng 5",
+      "a": "Đáp án số 11 vòng 5"
+    },
+    "156": {
+      "q": "Câu hỏi số 12 vòng 5",
+      "a": "Đáp án số 12 vòng 5"
+    },
+    "157": {
+      "q": "Câu hỏi số 13 vòng 5",
+      "a": "Đáp án số 13 vòng 5"
+    },
+    "158": {
+      "q": "Câu hỏi số 14 vòng 5",
+      "a": "Đáp án số 14 vòng 5"
+    },
+    "159": {
+      "q": "Câu hỏi số 15 vòng 5",
+      "a": "Đáp án số 15 vòng 5"
+    },
+    "160": {
+      "q": "Câu hỏi số 16 vòng 5",
+      "a": "Đáp án số 16 vòng 5"
+    },
+    "161": {
+      "q": "Câu hỏi số 17 vòng 5",
+      "a": "Đáp án số 17 vòng 5"
+    },
+    "162": {
+      "q": "Câu hỏi số 18 vòng 5",
+      "a": "Đáp án số 18 vòng 5"
+    },
+    "163": {
+      "q": "Câu hỏi số 19 vòng 5",
+      "a": "Đáp án số 19 vòng 5"
+    },
+    "164": {
+      "q": "Câu hỏi số 20 vòng 5",
+      "a": "Đáp án số 20 vòng 5"
+    },
+    "165": {
+      "q": "Câu hỏi số 21 vòng 5",
+      "a": "Đáp án số 21 vòng 5"
+    },
+    "166": {
+      "q": "Câu hỏi số 22 vòng 5",
+      "a": "Đáp án số 22 vòng 5"
+    },
+    "167": {
+      "q": "Câu hỏi số 23 vòng 5",
+      "a": "Đáp án số 23 vòng 5"
+    },
+    "168": {
+      "q": "Câu hỏi số 24 vòng 5",
+      "a": "Đáp án số 24 vòng 5"
+    },
+    "169": {
+      "q": "Câu hỏi số 25 vòng 5",
+      "a": "Đáp án số 25 vòng 5"
+    },
+    "170": {
+      "q": "Câu hỏi số 26 vòng 5",
+      "a": "Đáp án số 26 vòng 5"
+    },
+    "171": {
+      "q": "Câu hỏi số 27 vòng 5",
+      "a": "Đáp án số 27 vòng 5"
+    },
+    "172": {
+      "q": "Câu hỏi số 28 vòng 5",
+      "a": "Đáp án số 28 vòng 5"
+    },
+    "173": {
+      "q": "Câu hỏi số 29 vòng 5",
+      "a": "Đáp án số 29 vòng 5"
+    },
+    "174": {
+      "q": "Câu hỏi số 30 vòng 5",
+      "a": "Đáp án số 30 vòng 5"
+    },
+    "175": {
+      "q": "Câu hỏi số 31 vòng 5",
+      "a": "Đáp án số 31 vòng 5"
+    },
+    "176": {
+      "q": "Câu hỏi số 32 vòng 5",
+      "a": "Đáp án số 32 vòng 5"
+    },
+    "177": {
+      "q": "Câu hỏi số 33 vòng 5",
+      "a": "Đáp án số 33 vòng 5"
+    },
+    "178": {
+      "q": "Câu hỏi số 34 vòng 5",
+      "a": "Đáp án số 34 vòng 5"
+    },
+    "179": {
+      "q": "Câu hỏi số 35 vòng 5",
+      "a": "Đáp án số 35 vòng 5"
+    },
+    "180": {
+      "q": "Câu hỏi số 36 vòng 5",
+      "a": "Đáp án số 36 vòng 5"
+    },
+    "181": {
+      "q": "Câu hỏi số 1 vòng 6",
+      "a": "Đáp án số 1 vòng 6"
+    },
+    "182": {
+      "q": "Câu hỏi số 2 vòng 6",
+      "a": "Đáp án số 2 vòng 6"
+    },
+    "183": {
+      "q": "Câu hỏi số 3 vòng 6",
+      "a": "Đáp án số 3 vòng 6"
+    },
+    "184": {
+      "q": "Câu hỏi số 4 vòng 6",
+      "a": "Đáp án số 4 vòng 6"
+    },
+    "185": {
+      "q": "Câu hỏi số 5 vòng 6",
+      "a": "Đáp án số 5 vòng 6"
+    },
+    "186": {
+      "q": "Câu hỏi số 6 vòng 6",
+      "a": "Đáp án số 6 vòng 6"
+    },
+    "187": {
+      "q": "Câu hỏi số 7 vòng 6",
+      "a": "Đáp án số 7 vòng 6"
+    },
+    "188": {
+      "q": "Câu hỏi số 8 vòng 6",
+      "a": "Đáp án số 8 vòng 6"
+    },
+    "189": {
+      "q": "Câu hỏi số 9 vòng 6",
+      "a": "Đáp án số 9 vòng 6"
+    },
+    "190": {
+      "q": "Câu hỏi số 10 vòng 6",
+      "a": "Đáp án số 10 vòng 6"
+    },
+    "191": {
+      "q": "Câu hỏi số 11 vòng 6",
+      "a": "Đáp án số 11 vòng 6"
+    },
+    "192": {
+      "q": "Câu hỏi số 12 vòng 6",
+      "a": "Đáp án số 12 vòng 6"
+    },
+    "193": {
+      "q": "Câu hỏi số 13 vòng 6",
+      "a": "Đáp án số 13 vòng 6"
+    },
+    "194": {
+      "q": "Câu hỏi số 14 vòng 6",
+      "a": "Đáp án số 14 vòng 6"
+    },
+    "195": {
+      "q": "Câu hỏi số 15 vòng 6",
+      "a": "Đáp án số 15 vòng 6"
+    },
+    "196": {
+      "q": "Câu hỏi số 16 vòng 6",
+      "a": "Đáp án số 16 vòng 6"
+    },
+    "197": {
+      "q": "Câu hỏi số 17 vòng 6",
+      "a": "Đáp án số 17 vòng 6"
+    },
+    "198": {
+      "q": "Câu hỏi số 18 vòng 6",
+      "a": "Đáp án số 18 vòng 6"
+    },
+    "199": {
+      "q": "Câu hỏi số 19 vòng 6",
+      "a": "Đáp án số 19 vòng 6"
+    },
+    "200": {
+      "q": "Câu hỏi số 20 vòng 6",
+      "a": "Đáp án số 20 vòng 6"
+    },
+    "201": {
+      "q": "Câu hỏi số 21 vòng 6",
+      "a": "Đáp án số 21 vòng 6"
+    },
+    "202": {
+      "q": "Câu hỏi số 22 vòng 6",
+      "a": "Đáp án số 22 vòng 6"
+    },
+    "203": {
+      "q": "Câu hỏi số 23 vòng 6",
+      "a": "Đáp án số 23 vòng 6"
+    },
+    "204": {
+      "q": "Câu hỏi số 24 vòng 6",
+      "a": "Đáp án số 24 vòng 6"
+    },
+    "205": {
+      "q": "Câu hỏi số 25 vòng 6",
+      "a": "Đáp án số 25 vòng 6"
+    },
+    "206": {
+      "q": "Câu hỏi số 26 vòng 6",
+      "a": "Đáp án số 26 vòng 6"
+    },
+    "207": {
+      "q": "Câu hỏi số 27 vòng 6",
+      "a": "Đáp án số 27 vòng 6"
+    },
+    "208": {
+      "q": "Câu hỏi số 28 vòng 6",
+      "a": "Đáp án số 28 vòng 6"
+    },
+    "209": {
+      "q": "Câu hỏi số 29 vòng 6",
+      "a": "Đáp án số 29 vòng 6"
+    },
+    "210": {
+      "q": "Câu hỏi số 30 vòng 6",
+      "a": "Đáp án số 30 vòng 6"
+    },
+    "211": {
+      "q": "Câu hỏi số 31 vòng 6",
+      "a": "Đáp án số 31 vòng 6"
+    },
+    "212": {
+      "q": "Câu hỏi số 32 vòng 6",
+      "a": "Đáp án số 32 vòng 6"
+    },
+    "213": {
+      "q": "Câu hỏi số 33 vòng 6",
+      "a": "Đáp án số 33 vòng 6"
+    },
+    "214": {
+      "q": "Câu hỏi số 34 vòng 6",
+      "a": "Đáp án số 34 vòng 6"
+    },
+    "215": {
+      "q": "Câu hỏi số 35 vòng 6",
+      "a": "Đáp án số 35 vòng 6"
+    },
+    "216": {
+      "q": "Câu hỏi số 36 vòng 6",
+      "a": "Đáp án số 36 vòng 6"
+    },
+    "217": {
+      "q": "Câu hỏi số 1 vòng 7",
+      "a": "Đáp án số 1 vòng 7"
+    },
+    "218": {
+      "q": "Câu hỏi số 2 vòng 7",
+      "a": "Đáp án số 2 vòng 7"
+    },
+    "219": {
+      "q": "Câu hỏi số 3 vòng 7",
+      "a": "Đáp án số 3 vòng 7"
+    },
+    "220": {
+      "q": "Câu hỏi số 4 vòng 7",
+      "a": "Đáp án số 4 vòng 7"
+    },
+    "221": {
+      "q": "Câu hỏi số 5 vòng 7",
+      "a": "Đáp án số 5 vòng 7"
+    },
+    "222": {
+      "q": "Câu hỏi số 6 vòng 7",
+      "a": "Đáp án số 6 vòng 7"
+    },
+    "223": {
+      "q": "Câu hỏi số 7 vòng 7",
+      "a": "Đáp án số 7 vòng 7"
+    },
+    "224": {
+      "q": "Câu hỏi số 8 vòng 7",
+      "a": "Đáp án số 8 vòng 7"
+    },
+    "225": {
+      "q": "Câu hỏi số 9 vòng 7",
+      "a": "Đáp án số 9 vòng 7"
+    },
+    "226": {
+      "q": "Câu hỏi số 10 vòng 7",
+      "a": "Đáp án số 10 vòng 7"
+    },
+    "227": {
+      "q": "Câu hỏi số 11 vòng 7",
+      "a": "Đáp án số 11 vòng 7"
+    },
+    "228": {
+      "q": "Câu hỏi số 12 vòng 7",
+      "a": "Đáp án số 12 vòng 7"
+    },
+    "229": {
+      "q": "Câu hỏi số 13 vòng 7",
+      "a": "Đáp án số 13 vòng 7"
+    },
+    "230": {
+      "q": "Câu hỏi số 14 vòng 7",
+      "a": "Đáp án số 14 vòng 7"
+    },
+    "231": {
+      "q": "Câu hỏi số 15 vòng 7",
+      "a": "Đáp án số 15 vòng 7"
+    },
+    "232": {
+      "q": "Câu hỏi số 16 vòng 7",
+      "a": "Đáp án số 16 vòng 7"
+    },
+    "233": {
+      "q": "Câu hỏi số 17 vòng 7",
+      "a": "Đáp án số 17 vòng 7"
+    },
+    "234": {
+      "q": "Câu hỏi số 18 vòng 7",
+      "a": "Đáp án số 18 vòng 7"
+    },
+    "235": {
+      "q": "Câu hỏi số 19 vòng 7",
+      "a": "Đáp án số 19 vòng 7"
+    },
+    "236": {
+      "q": "Câu hỏi số 20 vòng 7",
+      "a": "Đáp án số 20 vòng 7"
+    },
+    "237": {
+      "q": "Câu hỏi số 21 vòng 7",
+      "a": "Đáp án số 21 vòng 7"
+    },
+    "238": {
+      "q": "Câu hỏi số 22 vòng 7",
+      "a": "Đáp án số 22 vòng 7"
+    },
+    "239": {
+      "q": "Câu hỏi số 23 vòng 7",
+      "a": "Đáp án số 23 vòng 7"
+    },
+    "240": {
+      "q": "Câu hỏi số 24 vòng 7",
+      "a": "Đáp án số 24 vòng 7"
+    },
+    "241": {
+      "q": "Câu hỏi số 25 vòng 7",
+      "a": "Đáp án số 25 vòng 7"
+    },
+    "242": {
+      "q": "Câu hỏi số 26 vòng 7",
+      "a": "Đáp án số 26 vòng 7"
+    },
+    "243": {
+      "q": "Câu hỏi số 27 vòng 7",
+      "a": "Đáp án số 27 vòng 7"
+    },
+    "244": {
+      "q": "Câu hỏi số 28 vòng 7",
+      "a": "Đáp án số 28 vòng 7"
+    },
+    "245": {
+      "q": "Câu hỏi số 29 vòng 7",
+      "a": "Đáp án số 29 vòng 7"
+    },
+    "246": {
+      "q": "Câu hỏi số 30 vòng 7",
+      "a": "Đáp án số 30 vòng 7"
+    },
+    "247": {
+      "q": "Câu hỏi số 31 vòng 7",
+      "a": "Đáp án số 31 vòng 7"
+    },
+    "248": {
+      "q": "Câu hỏi số 32 vòng 7",
+      "a": "Đáp án số 32 vòng 7"
+    },
+    "249": {
+      "q": "Câu hỏi số 33 vòng 7",
+      "a": "Đáp án số 33 vòng 7"
+    },
+    "250": {
+      "q": "Câu hỏi số 34 vòng 7",
+      "a": "Đáp án số 34 vòng 7"
+    },
+    "251": {
+      "q": "Câu hỏi số 35 vòng 7",
+      "a": "Đáp án số 35 vòng 7"
+    },
+    "252": {
+      "q": "Câu hỏi số 36 vòng 7",
+      "a": "Đáp án số 36 vòng 7"
+    },
+    "253": {
+      "q": "Câu hỏi số 1 vòng 8",
+      "a": "Đáp án số 1 vòng 8"
+    },
+    "254": {
+      "q": "Câu hỏi số 2 vòng 8",
+      "a": "Đáp án số 2 vòng 8"
+    },
+    "255": {
+      "q": "Câu hỏi số 3 vòng 8",
+      "a": "Đáp án số 3 vòng 8"
+    },
+    "256": {
+      "q": "Câu hỏi số 4 vòng 8",
+      "a": "Đáp án số 4 vòng 8"
+    },
+    "257": {
+      "q": "Câu hỏi số 5 vòng 8",
+      "a": "Đáp án số 5 vòng 8"
+    },
+    "258": {
+      "q": "Câu hỏi số 6 vòng 8",
+      "a": "Đáp án số 6 vòng 8"
+    },
+    "259": {
+      "q": "Câu hỏi số 7 vòng 8",
+      "a": "Đáp án số 7 vòng 8"
+    },
+    "260": {
+      "q": "Câu hỏi số 8 vòng 8",
+      "a": "Đáp án số 8 vòng 8"
+    },
+    "261": {
+      "q": "Câu hỏi số 9 vòng 8",
+      "a": "Đáp án số 9 vòng 8"
+    },
+    "262": {
+      "q": "Câu hỏi số 10 vòng 8",
+      "a": "Đáp án số 10 vòng 8"
+    },
+    "263": {
+      "q": "Câu hỏi số 11 vòng 8",
+      "a": "Đáp án số 11 vòng 8"
+    },
+    "264": {
+      "q": "Câu hỏi số 12 vòng 8",
+      "a": "Đáp án số 12 vòng 8"
+    },
+    "265": {
+      "q": "Câu hỏi số 13 vòng 8",
+      "a": "Đáp án số 13 vòng 8"
+    },
+    "266": {
+      "q": "Câu hỏi số 14 vòng 8",
+      "a": "Đáp án số 14 vòng 8"
+    },
+    "267": {
+      "q": "Câu hỏi số 15 vòng 8",
+      "a": "Đáp án số 15 vòng 8"
+    },
+    "268": {
+      "q": "Câu hỏi số 16 vòng 8",
+      "a": "Đáp án số 16 vòng 8"
+    },
+    "269": {
+      "q": "Câu hỏi số 17 vòng 8",
+      "a": "Đáp án số 17 vòng 8"
+    },
+    "270": {
+      "q": "Câu hỏi số 18 vòng 8",
+      "a": "Đáp án số 18 vòng 8"
+    },
+    "271": {
+      "q": "Câu hỏi số 19 vòng 8",
+      "a": "Đáp án số 19 vòng 8"
+    },
+    "272": {
+      "q": "Câu hỏi số 20 vòng 8",
+      "a": "Đáp án số 20 vòng 8"
+    },
+    "273": {
+      "q": "Câu hỏi số 21 vòng 8",
+      "a": "Đáp án số 21 vòng 8"
+    },
+    "274": {
+      "q": "Câu hỏi số 22 vòng 8",
+      "a": "Đáp án số 22 vòng 8"
+    },
+    "275": {
+      "q": "Câu hỏi số 23 vòng 8",
+      "a": "Đáp án số 23 vòng 8"
+    },
+    "276": {
+      "q": "Câu hỏi số 24 vòng 8",
+      "a": "Đáp án số 24 vòng 8"
+    },
+    "277": {
+      "q": "Câu hỏi số 25 vòng 8",
+      "a": "Đáp án số 25 vòng 8"
+    },
+    "278": {
+      "q": "Câu hỏi số 26 vòng 8",
+      "a": "Đáp án số 26 vòng 8"
+    },
+    "279": {
+      "q": "Câu hỏi số 27 vòng 8",
+      "a": "Đáp án số 27 vòng 8"
+    },
+    "280": {
+      "q": "Câu hỏi số 28 vòng 8",
+      "a": "Đáp án số 28 vòng 8"
+    },
+    "281": {
+      "q": "Câu hỏi số 29 vòng 8",
+      "a": "Đáp án số 29 vòng 8"
+    },
+    "282": {
+      "q": "Câu hỏi số 30 vòng 8",
+      "a": "Đáp án số 30 vòng 8"
+    },
+    "283": {
+      "q": "Câu hỏi số 31 vòng 8",
+      "a": "Đáp án số 31 vòng 8"
+    },
+    "284": {
+      "q": "Câu hỏi số 32 vòng 8",
+      "a": "Đáp án số 32 vòng 8"
+    },
+    "285": {
+      "q": "Câu hỏi số 33 vòng 8",
+      "a": "Đáp án số 33 vòng 8"
+    },
+    "286": {
+      "q": "Câu hỏi số 34 vòng 8",
+      "a": "Đáp án số 34 vòng 8"
+    },
+    "287": {
+      "q": "Câu hỏi số 35 vòng 8",
+      "a": "Đáp án số 35 vòng 8"
+    },
+    "288": {
+      "q": "Câu hỏi số 36 vòng 8",
+      "a": "Đáp án số 36 vòng 8"
+    },
+    "289": {
+      "q": "Khoảng thời gian từ khi bản anime của Umamusume ra mắt cho tới khi bản quốc tế của trò chơi cùng tên ra mắt (tính cả chính ngày đó) là bao nhiêu ngày? [img: Anh1.png]",
+      "a": "2643 ngày"
+    },
+    "290": {
+      "q": "Tên của nhân vật gái ngựa nào trong game/anime Umamusume: Pretty Derby có chứa tên của một loại hạt trong vật lý lý thuyết: Agnes Tachyon, Meisho Doto, Biko Pegasus, Sakura Bakushin O?",
+      "a": "Agnes Tachyon"
+    },
+    "291": {
+      "q": "After the passing of their first owner. Her dad, decided to take the best care of them. Even though their temper horridly worsen, the second owner never gave up on them. Some times later, this horse managed to win the G1 Takarazuka Kinen where he defeated \"the talented horse at its finest time\" and placed 2nd in L'Arc De Triomphe. The horse is...",
+      "a": "Đáp án số 3 vòng Head to Head"
+    },
+    "292": {
+      "q": "Did you know? Sakura Bakushin O AKA \"Sprint King\" had a rival horse that matches his strength too. Even though he could not defeat the said-horse in any mile races including both of them. However, the said-horse cannot defeat Bakushin on any sprint races too. The horse was...",
+      "a": "Đáp án số 4 vòng Head to Head"
+    },
+    "293": {
+      "q": "Câu hỏi số 5 vòng Head to Head",
+      "a": "Đáp án số 5 vòng Head to Head"
+    },
+    "294": {
+      "q": "Câu hỏi số 6 vòng Head to Head",
+      "a": "Đáp án số 6 vòng Head to Head"
+    },
+    "295": {
+      "q": "Câu hỏi số 7 vòng Head to Head",
+      "a": "Đáp án số 7 vòng Head to Head"
+    },
+    "296": {
+      "q": "Câu hỏi số 8 vòng Head to Head",
+      "a": "Đáp án số 8 vòng Head to Head"
+    },
+    "297": {
+      "q": "Câu hỏi số 9 vòng Head to Head",
+      "a": "Đáp án số 9 vòng Head to Head"
+    },
+    "298": {
+      "q": "Câu hỏi số 10 vòng Head to Head",
+      "a": "Đáp án số 10 vòng Head to Head"
+    },
+    "299": {
+      "q": "Câu hỏi số 11 vòng Head to Head",
+      "a": "Đáp án số 11 vòng Head to Head"
+    },
+    "300": {
+      "q": "Câu hỏi số 12 vòng Head to Head",
+      "a": "Đáp án số 12 vòng Head to Head"
+    },
+    "301": {
+      "q": "Câu hỏi số 13 vòng Head to Head",
+      "a": "Đáp án số 13 vòng Head to Head"
+    },
+    "302": {
+      "q": "Câu hỏi số 14 vòng Head to Head",
+      "a": "Đáp án số 14 vòng Head to Head"
+    },
+    "303": {
+      "q": "Câu hỏi số 15 vòng Head to Head",
+      "a": "Đáp án số 15 vòng Head to Head"
+    },
+    "304": {
+      "q": "Câu hỏi số 16 vòng Head to Head",
+      "a": "Đáp án số 16 vòng Head to Head"
+    },
+    "305": {
+      "q": "Câu hỏi số 17 vòng Head to Head",
+      "a": "Đáp án số 17 vòng Head to Head"
+    },
+    "306": {
+      "q": "Câu hỏi số 18 vòng Head to Head",
+      "a": "Đáp án số 18 vòng Head to Head"
+    },
+    "307": {
+      "q": "Câu hỏi số 19 vòng Head to Head",
+      "a": "Đáp án số 19 vòng Head to Head"
+    },
+    "308": {
+      "q": "Câu hỏi số 20 vòng Head to Head",
+      "a": "Đáp án số 20 vòng Head to Head"
+    },
+    "309": {
+      "q": "Câu hỏi số 21 vòng Head to Head",
+      "a": "Đáp án số 21 vòng Head to Head"
+    },
+    "310": {
+      "q": "Câu hỏi số 22 vòng Head to Head",
+      "a": "Đáp án số 22 vòng Head to Head"
+    },
+    "311": {
+      "q": "Câu hỏi số 23 vòng Head to Head",
+      "a": "Đáp án số 23 vòng Head to Head"
+    },
+    "312": {
+      "q": "Câu hỏi số 24 vòng Head to Head",
+      "a": "Đáp án số 24 vòng Head to Head"
+    },
+    "313": {
+      "q": "Câu hỏi số 25 vòng Head to Head",
+      "a": "Đáp án số 25 vòng Head to Head"
+    },
+    "314": {
+      "q": "Câu hỏi số 26 vòng Head to Head",
+      "a": "Đáp án số 26 vòng Head to Head"
+    },
+    "315": {
+      "q": "Câu hỏi số 27 vòng Head to Head",
+      "a": "Đáp án số 27 vòng Head to Head"
+    },
+    "316": {
+      "q": "Câu hỏi số 28 vòng Head to Head",
+      "a": "Đáp án số 28 vòng Head to Head"
+    },
+    "317": {
+      "q": "Câu hỏi số 29 vòng Head to Head",
+      "a": "Đáp án số 29 vòng Head to Head"
+    },
+    "318": {
+      "q": "Câu hỏi số 30 vòng Head to Head",
+      "a": "Đáp án số 30 vòng Head to Head"
+    },
+    "319": {
+      "q": "Câu hỏi số 31 vòng Head to Head",
+      "a": "Đáp án số 31 vòng Head to Head"
+    },
+    "320": {
+      "q": "Câu hỏi số 32 vòng Head to Head",
+      "a": "Đáp án số 32 vòng Head to Head"
+    },
+    "321": {
+      "q": "Câu hỏi số 33 vòng Head to Head",
+      "a": "Đáp án số 33 vòng Head to Head"
+    },
+    "322": {
+      "q": "Câu hỏi số 34 vòng Head to Head",
+      "a": "Đáp án số 34 vòng Head to Head"
+    },
+    "323": {
+      "q": "Câu hỏi số 35 vòng Head to Head",
+      "a": "Đáp án số 35 vòng Head to Head"
+    },
+    "324": {
+      "q": "Câu hỏi số 36 vòng Head to Head",
+      "a": "Đáp án số 36 vòng Head to Head"
+    },
+    "325": {
+      "q": "Câu hỏi số 37 vòng Head to Head",
+      "a": "Đáp án số 37 vòng Head to Head"
+    },
+    "326": {
+      "q": "Câu hỏi số 38 vòng Head to Head",
+      "a": "Đáp án số 38 vòng Head to Head"
+    },
+    "327": {
+      "q": "Câu hỏi số 39 vòng Head to Head",
+      "a": "Đáp án số 39 vòng Head to Head"
+    },
+    "328": {
+      "q": "Câu hỏi số 40 vòng Head to Head",
+      "a": "Đáp án số 40 vòng Head to Head"
+    },
+    "329": {
+      "q": "Câu hỏi số 41 vòng Head to Head",
+      "a": "Đáp án số 41 vòng Head to Head"
+    },
+    "330": {
+      "q": "Câu hỏi số 42 vòng Head to Head",
+      "a": "Đáp án số 42 vòng Head to Head"
+    },
+    "331": {
+      "q": "Câu hỏi số 43 vòng Head to Head",
+      "a": "Đáp án số 43 vòng Head to Head"
+    },
+    "332": {
+      "q": "Câu hỏi số 44 vòng Head to Head",
+      "a": "Đáp án số 44 vòng Head to Head"
+    },
+    "333": {
+      "q": "Câu hỏi số 45 vòng Head to Head",
+      "a": "Đáp án số 45 vòng Head to Head"
+    },
+    "334": {
+      "q": "Câu hỏi số 46 vòng Head to Head",
+      "a": "Đáp án số 46 vòng Head to Head"
+    },
+    "335": {
+      "q": "Câu hỏi số 47 vòng Head to Head",
+      "a": "Đáp án số 47 vòng Head to Head"
+    },
+    "336": {
+      "q": "Câu hỏi số 48 vòng Head to Head",
+      "a": "Đáp án số 48 vòng Head to Head"
+    },
+    "337": {
+      "q": "Câu hỏi số 49 vòng Head to Head",
+      "a": "Đáp án số 49 vòng Head to Head"
+    },
+    "338": {
+      "q": "Câu hỏi số 50 vòng Head to Head",
+      "a": "Đáp án số 50 vòng Head to Head"
+    },
+    "339": {
+      "q": "Câu hỏi số 51 vòng Head to Head",
+      "a": "Đáp án số 51 vòng Head to Head"
+    },
+    "340": {
+      "q": "Câu hỏi số 52 vòng Head to Head",
+      "a": "Đáp án số 52 vòng Head to Head"
+    },
+    "341": {
+      "q": "Câu hỏi số 53 vòng Head to Head",
+      "a": "Đáp án số 53 vòng Head to Head"
+    },
+    "342": {
+      "q": "Câu hỏi số 54 vòng Head to Head",
+      "a": "Đáp án số 54 vòng Head to Head"
+    },
+    "343": {
+      "q": "Câu hỏi số 55 vòng Head to Head",
+      "a": "Đáp án số 55 vòng Head to Head"
+    },
+    "344": {
+      "q": "Câu hỏi số 56 vòng Head to Head",
+      "a": "Đáp án số 56 vòng Head to Head"
+    },
+    "345": {
+      "q": "Câu hỏi số 57 vòng Head to Head",
+      "a": "Đáp án số 57 vòng Head to Head"
+    },
+    "346": {
+      "q": "Câu hỏi số 58 vòng Head to Head",
+      "a": "Đáp án số 58 vòng Head to Head"
+    },
+    "347": {
+      "q": "Câu hỏi số 59 vòng Head to Head",
+      "a": "Đáp án số 59 vòng Head to Head"
+    },
+    "348": {
+      "q": "Câu hỏi số 60 vòng Head to Head",
+      "a": "Đáp án số 60 vòng Head to Head"
+    },
+    "349": {
+      "q": "Câu hỏi số 61 vòng Head to Head",
+      "a": "Đáp án số 61 vòng Head to Head"
+    },
+    "350": {
+      "q": "Câu hỏi số 62 vòng Head to Head",
+      "a": "Đáp án số 62 vòng Head to Head"
+    },
+    "351": {
+      "q": "Câu hỏi số 63 vòng Head to Head",
+      "a": "Đáp án số 63 vòng Head to Head"
+    },
+    "352": {
+      "q": "Câu hỏi số 64 vòng Head to Head",
+      "a": "Đáp án số 64 vòng Head to Head"
+    },
+    "353": {
+      "q": "Câu hỏi số 65 vòng Head to Head",
+      "a": "Đáp án số 65 vòng Head to Head"
+    },
+    "354": {
+      "q": "Câu hỏi số 66 vòng Head to Head",
+      "a": "Đáp án số 66 vòng Head to Head"
+    },
+    "355": {
+      "q": "Câu hỏi số 67 vòng Head to Head",
+      "a": "Đáp án số 67 vòng Head to Head"
+    },
+    "356": {
+      "q": "Câu hỏi số 68 vòng Head to Head",
+      "a": "Đáp án số 68 vòng Head to Head"
+    },
+    "357": {
+      "q": "Câu hỏi số 69 vòng Head to Head",
+      "a": "Đáp án số 69 vòng Head to Head"
+    },
+    "358": {
+      "q": "Câu hỏi số 70 vòng Head to Head",
+      "a": "Đáp án số 70 vòng Head to Head"
+    },
+    "359": {
+      "q": "Câu hỏi số 71 vòng Head to Head",
+      "a": "Đáp án số 71 vòng Head to Head"
+    },
+    "360": {
+      "q": "Câu hỏi số 72 vòng Head to Head",
+      "a": "Đáp án số 72 vòng Head to Head"
+    },
+    "361": {
+      "q": "Câu hỏi số 73 vòng Head to Head",
+      "a": "Đáp án số 73 vòng Head to Head"
+    },
+    "362": {
+      "q": "Câu hỏi số 74 vòng Head to Head",
+      "a": "Đáp án số 74 vòng Head to Head"
+    },
+    "363": {
+      "q": "Câu hỏi số 75 vòng Head to Head",
+      "a": "Đáp án số 75 vòng Head to Head"
+    },
+    "364": {
+      "q": "Câu hỏi số 76 vòng Head to Head",
+      "a": "Đáp án số 76 vòng Head to Head"
+    },
+    "365": {
+      "q": "Câu hỏi số 77 vòng Head to Head",
+      "a": "Đáp án số 77 vòng Head to Head"
+    },
+    "366": {
+      "q": "Câu hỏi số 78 vòng Head to Head",
+      "a": "Đáp án số 78 vòng Head to Head"
+    },
+    "367": {
+      "q": "Câu hỏi số 79 vòng Head to Head",
+      "a": "Đáp án số 79 vòng Head to Head"
+    },
+    "368": {
+      "q": "Câu hỏi số 80 vòng Head to Head",
+      "a": "Đáp án số 80 vòng Head to Head"
+    },
+    "369": {
+      "q": "Câu hỏi số 81 vòng Head to Head",
+      "a": "Đáp án số 81 vòng Head to Head"
+    },
+    "370": {
+      "q": "Câu hỏi số 82 vòng Head to Head",
+      "a": "Đáp án số 82 vòng Head to Head"
+    },
+    "371": {
+      "q": "Câu hỏi số 83 vòng Head to Head",
+      "a": "Đáp án số 83 vòng Head to Head"
+    },
+    "372": {
+      "q": "Câu hỏi số 84 vòng Head to Head",
+      "a": "Đáp án số 84 vòng Head to Head"
+    },
+    "373": {
+      "q": "Câu hỏi số 85 vòng Head to Head",
+      "a": "Đáp án số 85 vòng Head to Head"
+    },
+    "374": {
+      "q": "Câu hỏi số 86 vòng Head to Head",
+      "a": "Đáp án số 86 vòng Head to Head"
+    },
+    "375": {
+      "q": "Câu hỏi số 87 vòng Head to Head",
+      "a": "Đáp án số 87 vòng Head to Head"
+    },
+    "376": {
+      "q": "Câu hỏi số 88 vòng Head to Head",
+      "a": "Đáp án số 88 vòng Head to Head"
+    },
+    "377": {
+      "q": "Câu hỏi số 89 vòng Head to Head",
+      "a": "Đáp án số 89 vòng Head to Head"
+    },
+    "378": {
+      "q": "Câu hỏi số 90 vòng Head to Head",
+      "a": "Đáp án số 90 vòng Head to Head"
+    },
+    "379": {
+      "q": "Câu hỏi số 91 vòng Head to Head",
+      "a": "Đáp án số 91 vòng Head to Head"
+    },
+    "380": {
+      "q": "Câu hỏi số 92 vòng Head to Head",
+      "a": "Đáp án số 92 vòng Head to Head"
+    },
+    "381": {
+      "q": "Câu hỏi số 93 vòng Head to Head",
+      "a": "Đáp án số 93 vòng Head to Head"
+    },
+    "382": {
+      "q": "Câu hỏi số 94 vòng Head to Head",
+      "a": "Đáp án số 94 vòng Head to Head"
+    },
+    "383": {
+      "q": "Câu hỏi số 95 vòng Head to Head",
+      "a": "Đáp án số 95 vòng Head to Head"
+    },
+    "384": {
+      "q": "Câu hỏi số 96 vòng Head to Head",
+      "a": "Đáp án số 96 vòng Head to Head"
+    },
+    "385": {
+      "q": "Câu hỏi số 97 vòng Head to Head",
+      "a": "Đáp án số 97 vòng Head to Head"
+    },
+    "386": {
+      "q": "Câu hỏi số 98 vòng Head to Head",
+      "a": "Đáp án số 98 vòng Head to Head"
+    },
+    "387": {
+      "q": "Câu hỏi số 99 vòng Head to Head",
+      "a": "Đáp án số 99 vòng Head to Head"
+    },
+    "388": {
+      "q": "Câu hỏi số 100 vòng Head to Head",
+      "a": "Đáp án số 100 vòng Head to Head"
+    }
+  }
+}

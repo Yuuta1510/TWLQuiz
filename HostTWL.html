@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>HOST SCREEN</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body {
+    margin: 0;
+    background: #000;
+    font-family: "UTM Avo", Arial, sans-serif;
+    font-weight: bold;
+    color: white;
+}
+
+/* ===== KHUNG CHÍNH ===== */
+.container {
+    position: relative;   /* 🔥 làm mốc */
+    width: 1230px;
+    margin: 20px 0;
+    margin-left: 50px;
+}
+
+/* ===== TITLE ===== */
+.title {
+    font-size: 64px;
+    font-weight: 900;
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+/* ===== TOP BAR ===== */
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0d1b9e;
+    border: 3px solid white;
+    height: 60px;
+    padding: 0 15px;
+}
+
+.question-number {
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.clock {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    gap: 10px;
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.clock-box {
+    background: #18c018;
+    margin-right: 0px;
+    padding: 0px 15px;
+    border-radius: 7px;
+    font-size: 36px;
+}
+
+/* ===== MAIN LAYOUT ===== */
+.main {
+    display: flex;
+    gap: 20px;
+    margin-top: 10px;
+}
+
+/* ===== LEFT SIDE ===== */
+.left {
+    flex: 1;
+}
+
+/* ===== QUESTION BOX ===== */
+.question-box {
+    border: 3px solid white;
+    margin-top: 5px;
+    padding: 10px 10px;
+    font-size: 32px;
+    line-height: 1.2;
+    min-height: 360px;
+}
+
+/* ===== ANSWER BOX ===== */
+.answer-box {
+    border: 3px solid white;
+    margin-top: 5px;
+    padding: 10px 10px;
+    font-size: 32px;
+    min-height: 120px;
+}
+
+/* ===== RIGHT MONEY COLUMN ===== */
+.money {
+    width: 260px;
+    height: 664px;
+    position: absolute;
+    top: 105px;
+    right: -235px; 
+
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: space-between; /* 🔥 chia đều */
+    
+    align-items: center;
+}
+
+/* ITEM */
+.money-item {
+    width: 160px;
+    height: 30px;
+    text-align: center;
+    padding: 10px 0;
+    border-radius: 40px;
+    font-size: 26px;
+    font-weight: bold;
+    border: 2px solid white;
+    line-height: 1;
+    background: #0d1b9e; 
+}
+
+.bank-box {
+    width: 140px;
+    margin-top: 5px;
+    padding: 12px;
+    border-radius: 15px;
+    border: 2px solid #00e5ff;
+    background: rgba(0, 0, 0, 0.6);
+    text-align: center;
+    box-shadow: 0 0 10px #00e5ff;
+}
+
+.bank-label {
+    font-size: 12px;
+    color: #ffffff;
+    margin-bottom: 5px;
+}
+
+.bank-value {
+    font-size: 36px;
+    font-weight: bold;
+    color: #00eeff;
+}
+
+.lightblue { background: #1aa6b7; }
+.orange { background: #e68900; }
+
+/* ===== FOOTER ===== */
+.footer {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+    z-index: 11;
+}
+
+#statsFooter {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+    margin-left: 1px;
+    z-index: 11;
+}
+#finalFooter {
+    position: absolute;
+    bottom: -60px;
+    left: -3px;
+    width: 1230px;
+    padding: 3px 3px;
+}
+
+.final-bg {
+    width: 100%;
+    background: white;   /* 🔥 nền trắng */
+    border: 3px solid white;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* nền trắng */
+.final-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px; /* 🔥 khoảng cách giữa các block */
+    background: transparent; /* bỏ nền xám */
+}
+
+/* PLAYER */
+.player {
+    width: 300px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+
+    background: #0a0a9e;
+    color: white;
+
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.player-left {
+    justify-content: flex-start;
+    padding-left: 15px;
+}
+
+.player-right {
+    justify-content: flex-end;
+    padding-right: 15px;
+}
+
+.player.active {
+    background: red;
+}
+
+/* SCORE */
+.score {
+    width: 140px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #0a0a9e;
+    color: white;
+
+
+    font-size: 32px;
+    font-weight: bold;
+}
+
+/* DOTS */
+.dots {
+    display: flex;
+    gap: 5px;   /* 🔥 khoảng cách rõ ràng */
+}
+
+/* CIRCLE */
+.dot {
+    width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+    background: #0a0a9e;
+    color: white;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+
+/* trạng thái */
+.dot.active {
+    background: #d88900;
+}
+
+.dot.correct {
+    background: #00c853;
+}
+
+.dot.wrong {
+    background: red;
+}
+
+.box {
+    display: flex;
+    align-items: center;
+    border: 3px solid white;
+}
+
+.box .label {
+    background: #0d1b9e;
+    padding: 10px 15px;
+    width: 210px;
+    height: 20px;
+    top: -2px;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.box .value {
+    background: #ddd;
+    color: rgb(20, 0, 110);
+
+    width: 120px;
+    height: 20px;
+    padding: 10px 20px;
+
+    font-size: 22px;
+    font-weight: bold;
+
+    white-space: nowrap;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.stats-board {
+    position: absolute;
+    top: 104px;
+    left: -68px;
+
+    width: 1366px;
+    height: 700px;
+
+    display: flex;
+    flex-direction: column;   /* <-- Quan trọng */
+    align-items: center;
+
+    background: transparent;
+    z-index: 10;
+}
+.stats-board.hidden {
+    display: none;
+}
+
+.stats-board table {
+    width: 90%;
+    height: 604px;
+    border-collapse: collapse;
+    font-size: 24px;
+    text-align: center;
+}
+
+.stats-board th,
+.stats-board td {
+    border: 3px solid white;
+    padding: 10px;
+}
+
+.stats-board th {
+    background: #0d1b9e;
+}
+
+.stats-board td {
+    background: #111;
+}
+.active-player td {
+    background: #160067;
+}
+
+.eliminated-player td {
+    color: #363636;
+}
+
+.top-player {
+    color: gold;
+}
+.bottom-player {
+    color: #ff3333; 
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="title"><span id="title"></span></div>
+    
+    <div id="mainGameUI">
+        <div class="main">
+            <!-- LEFT -->
+            <div class="left">
+                <div class="top-bar">
+                    <div class="question-number">CÂU HỎI SỐ <span id="qNumber"></span></div>
+                    <div class="clock"><span>CLOCK:</span><span class="clock-box" id="timer"></span></div>
+                </div>
+                <div class="question-box" id="questionText"></div>
+                <div class="answer-box" id="answerText"></div>
+                
+            </div>
+        </div>
+        <!-- FOOTER -->
+        <div id="gameFooter" class="footer">
+            <div class="box">
+                <div class="label">NGƯỜI ĐANG TRẢ LỜI:</div>
+                <div class="value" id="currentPlayerName"></div>
+            </div>
+
+            <div class="box">
+                <div class="label">NGƯỜI KẾ TIẾP:</div>
+                <div class="value" id="nextPlayerName"></div>
+            </div>
+
+            <div class="box">
+                <div class="label">SỐ TIỀN TÍCH LŨY:</div>
+                <div class="value"><span id="totalBank"></span></div>
+            </div>
+        </div>
+        <div id="finalFooter">
+            <div class="final-bg">
+
+                <div class="player player-left" id="player1">
+                    <span id="p1Name"></span>
+                </div>
+
+                <div class="dots" id="dots1"></div>
+
+                <div class="score" id="finalScore"></div>
+
+                <div class="dots" id="dots2"></div>
+
+                <div class="player player-right" id="player2">
+                    <span id="p2Name"></span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div id="statsBoard" class="stats-board hidden">
+        <table>
+            <thead>
+                <tr>
+                    <th>NGƯỜI CHƠI</th>
+                    <th>ĐÚNG/TỔNG</th>
+                    <th>TIỀN VÒNG</th>
+                    <th>THỜI GIAN</th>
+                    <th>VOTE</th>
+                </tr>
+            </thead>
+            <tbody id="statsBody"></tbody>
+        </table>
+        <!-- FOOTER -->
+        <div id="statsFooter" class="footer" style="display:none;">
+            <div class="box">
+                <div class="label">SỐ CÂU ĐÃ DÙNG:</div>
+                <div class="value" id="statsUsedQuestion">0</div>
+            </div>
+
+            <div class="box">
+                <div class="label">SỐ CÂU ĐÚNG:</div>
+                <div class="value" id="statsCorrectQuestion">0</div>
+            </div>
+
+            <div class="box">
+                <div class="label">SỐ TIỀN TÍCH LŨY:</div>
+                <div class="value" id="statsTotalBank">0</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="money" id="moneyList">
+        <div class="bank-box">
+            <div class="bank-label">QUỸ CHUNG</div>
+            <div class="bank-value" id="currentBank"></div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+var SUPABASE_URL = window.SUPABASE_URL || "https://wryuxykapnglfuzumuzi.supabase.co";
+var SUPABASE_ANON_KEY = window.SUPABASE_ANON_KEY || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndyeXV4eWthcG5nbGZ1enVtdXppIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQyMTAyMTgsImV4cCI6MjA5OTc4NjIxOH0.U9hyv48uuMKUtCCSYeH4P2cxyAKcgw0aivTML-4Hg4w";
+
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+let dbCache = {
+    chain: 0,
+    curQPlayer: 0,
+    currentPlayer: 0,
+    currentQ: 0,
+    currentRound: 0,
+    leftCorrect: 0,
+    leftNums: [],
+    questionsData: {},
+    roundSD: 0,
+    showStatsBoard: false,
+    rightCorrect: 0,
+    rightNums: [],
+    timeLeft: 0,
+    weakestlink_config: {}
+};
+function updateDB(payload) {
+    console.log("Đang đẩy dữ liệu lên Supabase:", payload); // XEM TRONG F12
+    supabaseClient.from('twl_state')
+        .update(payload)
+        .eq('id', 1)
+        .then(({ error }) => {
+            if (error) console.error("LỖI KHI LƯU VÀO DB:", error);
+            else console.log("Lưu Supabase thành công!");
+        });
+}
+
+function updateDbCache(data) {
+    let now = Date.now();
+
+    // --- 🛡️ LỚP GIÁP CHỐNG BÓNG MA DỮ LIỆU ---
+    if (now - (dbCache.lockChain || 0) > 1500) {
+        dbCache.chain = data.current_chain;
+    }
+    
+    if (now - (dbCache.lockQ || 0) > 1500) {
+        dbCache.currentQ = data.current_q;
+        dbCache.curQPlayer = data.final_current_turn;
+    }
+    if (now - (dbCache.lockRound || 0) > 1500) {
+        dbCache.currentRound = data.current_round; 
+    }
+    if (now - (dbCache.lockP || 0) > 1500) {
+        dbCache.currentPlayer = data.final_current_player; 
+    }
+    dbCache.leftCorrect = data.final_score_p1;
+    dbCache.leftNums = data.final_q_states_p1 || [];
+    if (data.questions && Object.keys(data.questions).length > 0) {
+        dbCache.questionsData = data.questions;
+    }
+    dbCache.roundSD = data.round_sd || 5;
+    dbCache.showStatsBoard = data.show_stats_board || false;
+    dbCache.rightCorrect = data.final_score_p2;
+    dbCache.rightNums = data.final_q_states_p2 || [];
+    let timeDiff = data.time_left - (dbCache.timeLeft || 0);
+    if (timeDiff > 0 && timeDiff <= 3) {}
+    else {dbCache.timeLeft = data.time_left;}
+
+    let config = dbCache.weakestlink_config || {};
+    config.numOfPlayers = data.num_players;
+    config.autoBank = data.auto_bank;
+    config.bank = data.round_bank;
+    if (now - (dbCache.lockP || 0) > 1500) {
+        config.currentPlayer = data.active_player_index;
+        config.nextPlayer = data.next_player_index;
+    } else {
+        // Giữ nguyên dữ liệu mượt mà từ BroadcastChannel đang dùng
+        config.currentPlayer = dbCache.weakestlink_config.currentPlayer;
+        config.nextPlayer = dbCache.weakestlink_config.nextPlayer;
+    }
+    config.currentRound = data.current_round;
+    config.firstPlayerIndex = data.first_player;
+    config.finalMaxTurn = data.final_max_turn;
+    config.finalPlayer1 = data.final_players ? data.final_players["1"] : "";
+    config.finalPlayer2 = data.final_players ? data.final_players["2"] : "";
+    config.limitCash = data.limit_cash;
+    
+    if (now - (dbCache.lockStats || 0) > 1500) {
+        let playerNames = [];
+        let playerStatus = [];
+        let playerStats = [];
+        let totalCorrect = 0;
+        let totalQuestions = 0;
+        
+        if (data.players && Array.isArray(data.players)) {
+            for (let i = 0; i < 9; i++) {
+                let p = data.players[i];
+                playerNames.push(p.name || "Player " + (i + 1));
+                playerStatus.push(p.status || "alive");
+                playerStats.push({
+                    correct: p.correct || 0,
+                    total: p.answered || 0,
+                    money: p.banked || 0,
+                    time: p.total_time || 0,
+                    vote: p.vote || 0
+                });
+                totalCorrect += (p.correct || 0);
+                totalQuestions += (p.answered || 0);
+            }
+        }
+        config.playerNames = playerNames;
+        config.playerStatus = playerStatus;
+        config.playerStats = playerStats;
+        config.totalCorrect = totalCorrect;
+        config.totalQuestions = totalQuestions;
+    } else {
+        // Đang trong thời gian khóa, giữ nguyên dữ liệu nội bộ
+        config.playerNames = dbCache.weakestlink_config.playerNames;
+        config.playerStatus = dbCache.weakestlink_config.playerStatus;
+        config.playerStats = dbCache.weakestlink_config.playerStats;
+        config.totalCorrect = dbCache.weakestlink_config.totalCorrect;
+        config.totalQuestions = dbCache.weakestlink_config.totalQuestions;
+    }
+    config.prefix = data.currency_prefix;
+    config.rounds = data.rounds_config;
+    config.screen = data.game_phase;
+    config.suffix = data.currency_suffix;
+    config.totalBank = data.total_bank;
+    
+    dbCache.weakestlink_config = config;
+    if (typeof setPlayerNames === "function") {
+        playerNameLeft = config.finalPlayer1 || "PLAYER 1";
+        playerNameRight = config.finalPlayer2 || "PLAYER 2";
+        setPlayerNames(playerNameLeft, playerNameRight);
+    }
+}
+
+async function fetchSupabaseState() {
+    const { data, error } = await supabaseClient.from('twl_state').select('*').eq('id', 1).single();
+    if (data && !error) {
+        updateDbCache(data);
+    }
+}
+
+// Theo dõi realtime
+supabaseClient.channel('custom-all-channel')
+  .on('postgres_changes', { event: '*', schema: 'public', table: 'twl_state' }, (payload) => {
+        updateDbCache(payload.new);
+        if (typeof updateChainUI === 'function') {
+            updateChainUI(); 
+        }
+        if (typeof renderLocalConfig === 'function') {
+            renderLocalConfig();
+        }
+        if (typeof renderFinalDots === "function") renderFinalDots();
+  })
+  .subscribe();
+
+// Lấy dữ liệu ngay khi vừa tải
+fetchSupabaseState();
+
+function updateChainUI() {
+    const chain = parseInt(dbCache.chain) || 0;
+
+    const config = dbCache.weakestlink_config || {};
+    const num = config.numOfPlayers || 9;
+
+    // ===== BAR =====
+    const bar = document.getElementById("moneyList");
+    bar.innerHTML = "";
+
+    const bank = parseInt(config.bank) || 0;
+    const bankDiv = document.createElement("div");
+
+    bankDiv.className = "bank-box";
+    bankDiv.innerHTML = `
+        <div class="bank-label">QUỸ CHUNG</div>
+        <div class="bank-value">${bank.toLocaleString()}</div>
+    `;
+    
+
+    bar.appendChild(bankDiv);
+
+    for (let i = 1; i <= num; i++) {
+        const div = document.createElement("div");
+        div.className = "money-item";
+
+        // 🔥 nếu muốn hiện tiền thay vì số:
+        const values = config.rounds?.[config.currentRound + 1 || 0]?.values || [];
+        div.innerText = values[i] ? values[i].toLocaleString() : i;
+
+        // trạng thái
+        if (i <= chain) div.classList.add("lightblue");
+        else if (i === chain + 1) div.classList.add("orange");
+
+        bar.appendChild(div);
+    }
+    
+}
+
+function formatTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return m === 0 ? `:${s.toString().padStart(2,"0")}` : `${m}:${s.toString().padStart(2,"0")}`;
+}
+function fitText(el) {
+    const parentWidth = el.parentElement.clientWidth;
+    const textWidth = el.scrollWidth;
+
+    if (textWidth > parentWidth) {
+        const scale = parentWidth / textWidth;
+        el.style.transform = `scaleX(${scale})`;
+    } else {
+        el.style.transform = "scaleX(1)";
+    }
+}
+function loadDisplay() {
+
+    // ===== LẤY CONFIG GIỐNG GRAPHIC =====
+    const config = dbCache.weakestlink_config || {};
+    const rounds = config.rounds || [];
+
+    const currentRound = config.currentRound || 0;
+    const currentQ = parseInt(dbCache.currentQ) || 0;
+    const totalAll = parseInt(config.totalBank) || 0;
+    const timeLeft = parseInt(dbCache.timeLeft) || 0;
+    const totalEl = document.getElementById("totalBank");
+
+    let rawValues = rounds[currentRound + 1]?.values || [];
+    // Kiểm tra nếu dữ liệu Supabase trả về là Object thì ép kiểu sang Array
+    const values = Array.isArray(rawValues) ? rawValues : Object.values(rawValues);
+
+    // ===== INDEX CHUẨN GIỐNG GRAPHIC =====
+    let index;
+
+    if (config.screen === "final") {
+        index = currentQ + 289;
+    } else {
+        index = currentQ + 1 + 36 * currentRound;
+    }
+
+    const data = dbCache.questionsData || {};
+
+    const q = data[index]?.q || "Chưa có câu hỏi thứ " + (index);
+    const a = data[index]?.a || "Chưa có đáp án thứ " + (index);
+
+    // ===== RENDER =====
+    document.getElementById("qNumber").innerText = currentQ + 1;
+    if(config.screen === "final") document.getElementById("title").innerText = "HEAD TO HEAD";
+    else document.getElementById("title").innerText = "VÒNG " + (currentRound + 1);
+    totalEl.innerText = totalAll.toLocaleString();
+    fitText(totalEl);
+    document.getElementById("timer").innerText = formatTime(timeLeft);
+    
+    // Render câu hỏi cho Host
+    const imgMatch = q.match(/\[img:\s*(.*?)\s*\]/i);
+    const vidMatch = q.match(/\[vid:\s*(.*?)\s*\]/i);
+
+    const questionBox = document.getElementById("questionText");
+    questionBox.style.position = "relative";
+
+    if (imgMatch || vidMatch) {
+        let cleanText = q.replace(/\[img:\s*(.*?)\s*\]/gi, '').replace(/\[vid:\s*(.*?)\s*\]/gi, '').trim();
+        let mediaHtml = "";
+        
+        if (imgMatch) mediaHtml = `<img src="ImageQues/${imgMatch[1]}" style="position: absolute; bottom: 10px; right: 10px; max-height: 180px; max-width: 250px; border: 2px solid white; border-radius: 8px;">`;
+        if (vidMatch) mediaHtml = `<video src="VideoQues/${vidMatch[1]}" autoplay loop muted style="position: absolute; bottom: 10px; right: 10px; max-height: 180px; max-width: 250px; border: 2px solid white; border-radius: 8px;"></video>`;
+        
+        questionBox.innerHTML = cleanText + mediaHtml;
+    } else {
+        questionBox.innerText = q;
+    }
+
+    document.getElementById("answerText").innerText = a;
+
+    // ===== MONEY TREE =====
+    values.slice().reverse().forEach((v, i) => {
+        const realIndex = values.length - i - 1;
+
+        const div = document.createElement("div");
+        div.className = "money-item";
+
+        div.innerText = v.toLocaleString();
+
+        // màu giống UI
+        if (realIndex < dbCache.chain) div.classList.add("lightblue");
+        else if (realIndex === dbCache.chain) div.classList.add("orange");
+
+        //tree.appendChild(div);
+    });
+    // ===== PLAYER INFO =====
+    const players = config.playerNames || []; // mảng tên người chơi
+    let currentPlayer = parseInt(config.currentPlayer) || 0;
+    let nextPlayer = parseInt(config.nextPlayer) || 0;
+    const num = config.numOfPlayers || 9;
+
+    // đảm bảo không out index
+    if (num > 0) {
+        currentPlayer = currentPlayer % num;
+
+        document.getElementById("currentPlayerName").innerText = players[currentPlayer] || "";
+        document.getElementById("nextPlayerName").innerText = players[nextPlayer] || "";
+    }
+
+    document.getElementById("statsTotalBank").innerText = totalAll.toLocaleString();
+    document.getElementById("statsUsedQuestion").innerText = config.totalQuestions || 0;
+    document.getElementById("statsCorrectQuestion").innerText =config.totalCorrect || 0;
+}
+
+function renderFinalDots() {
+    const d1 = document.getElementById("dots1");
+    const d2 = document.getElementById("dots2");
+    const config = dbCache.weakestlink_config || {};
+    let finalDot = Math.max(Number(dbCache.curQPlayer), Number(config.finalMaxTurn));
+    d1.innerHTML = "";
+    d2.innerHTML = "";
+
+    for (let i = 0; i < config.finalMaxTurn; i++) {
+        const leftNums = dbCache.leftNums || [];
+        const rightNums = dbCache.rightNums || [];
+        let config = dbCache.weakestlink_config;
+        let indexActive = Math.min(Number(dbCache.curQPlayer), Number(config.finalMaxTurn)) - 1;
+
+        const dot1 = document.createElement("div");
+        dot1.className = "dot";
+        if(leftNums[i] === 1 && i === indexActive && Number(dbCache.currentPlayer) === 1) dot1.classList.add("active");
+        else if (leftNums[i] === 2) dot1.classList.add("correct");
+        else if (leftNums[i] === 0) dot1.classList.add("wrong");
+        dot1.innerText = finalDot - Number(config.finalMaxTurn) + 1 + i;
+
+        const dot2 = document.createElement("div");
+        dot2.className = "dot";
+        if(rightNums[i] === 1 && i === indexActive && Number(dbCache.currentPlayer) === 2) dot2.classList.add("active");
+        else if (rightNums[i] === 2) dot2.classList.add("correct");
+        else if (rightNums[i] === 0) dot2.classList.add("wrong");
+        dot2.innerText = finalDot - Number(config.finalMaxTurn) + 1 + i;
+
+        d1.appendChild(dot1);
+        d2.appendChild(dot2);
+    }
+}
+function updateUIByScreen() {
+    const config = dbCache.weakestlink_config || {};
+    const screen = config.screen || "game";
+
+    const current = Number(dbCache.currentPlayer) || 0;
+    const qIndex = config.finalQuestionIndex || 0;
+    const main = document.getElementById("mainGameUI");
+    const gameFooter = document.getElementById("gameFooter");
+    const statsFooter = document.getElementById("statsFooter");
+    const statsBoard = document.getElementById("statsBoard");
+    const finalFooter = document.getElementById("finalFooter");
+    const money = document.getElementById("moneyList");
+    const clockEl = document.querySelector(".clock");
+
+    // reset trước
+    main.style.display = "block";
+    gameFooter.style.display = "flex";
+    statsFooter.style.display = "none";
+    statsBoard.classList.add("hidden");
+    finalFooter.style.display = "none";
+    money.style.display = "flex";
+    if(clockEl) clockEl.style.display = "flex";
+    // ===== SWITCH =====
+    if (screen === "game") {
+        // giữ mặc định
+    }
+
+    else if (screen === "vote") {
+        main.style.display = "none";
+        statsBoard.classList.remove("hidden");
+        statsFooter.style.display = "flex";
+        gameFooter.style.display = "none";
+        if(clockEl) clockEl.style.display = "none";
+    }
+
+    else if (screen === "final") {
+        main.style.display = "block"; // vẫn hiện câu hỏi nếu cần
+        gameFooter.style.display = "none";
+        statsFooter.style.display = "none";
+        statsBoard.classList.add("hidden");
+
+        finalFooter.style.display = "flex";
+        money.style.display = "none";
+        if(clockEl) clockEl.style.display = "none";
+    }
+    const p1 = document.getElementById("player1");
+    const p2 = document.getElementById("player2");
+
+    const dots1 = document.querySelectorAll("#dots1 .dot");
+    const dots2 = document.querySelectorAll("#dots2 .dot");
+
+    const p1Name = document.getElementById("p1Name");
+    const p2Name = document.getElementById("p2Name");
+
+    // reset
+    p1.classList.remove("active");
+    p2.classList.remove("active");
+
+    if (current === 0) {
+        p1.classList.add("active");
+        p2.classList.remove("active");
+        if (dots1[qIndex]) dots1[qIndex].classList.add("active");
+    } else {
+        p2.classList.add("active");
+        p1.classList.remove("active");
+        if (dots2[qIndex]) dots2[qIndex].classList.add("active");
+    }
+    const leftCorrect = parseInt(dbCache.leftCorrect) || 0;
+    const rightCorrect = parseInt(dbCache.rightCorrect) || 0;
+
+    const finalScoreEl = document.getElementById("finalScore");
+    finalScoreEl.innerText = `${leftCorrect} - ${rightCorrect}`;
+    p1Name.innerText = config.finalPlayer1 || "PLAYER 1";
+    p2Name.innerText = config.finalPlayer2 || "PLAYER 2";
+}
+
+function renderStatsBoard() {
+    const config = dbCache.weakestlink_config || {};
+    const currentPlayer = parseInt(config.currentPlayer) || 0;
+    const players = config.playerNames || [];
+    const num = config.numOfPlayers || 9;
+    const stats = config.playerStats || [];
+    const bank = config.bank || 0;
+    const timeLimit = config.rounds?.[config.currentRound]?.time || 1;
+
+    let topPlayerIndex = -1;
+    let bestCorrect = -1;
+    let bestMoney = -1;
+    let bestTime = Infinity;
+
+    let bottomPlayerIndex = -1;
+    let worstCorrect = Infinity;
+    let worstMoney = Infinity;
+    let worstTime = -1; // Càng nhiều thời gian càng yếu
+
+    for (let i = 0; i < num; i++) {
+        if (config.playerStatus?.[i] === "out") continue;
+        const s = stats[i] || { correct: 0, total: 0, money: 0, time: 0, vote: 0 };
+        if (s.total === 0) continue;
+        
+        // Tìm Top Player
+        let isBetter = false;
+        if (s.correct > bestCorrect) {
+            isBetter = true;
+        }
+        else if (s.correct === bestCorrect) {
+            if (s.money > bestMoney) {
+                isBetter = true;
+            }
+            else if (s.money === bestMoney) {
+                if (s.time < bestTime) {
+                    isBetter = true;
+                }
+            }
+        }
+        if (isBetter) {
+            bestCorrect = s.correct;
+            bestMoney = s.money;
+            bestTime = s.time;
+            topPlayerIndex = i;
+        }
+        
+        // Tìm Bottom Player
+        let isWorse = false;
+        if (s.correct < worstCorrect) isWorse = true; // Ít câu đúng hơn
+        else if (s.correct === worstCorrect) {
+            if (s.money < worstMoney) isWorse = true; // Ít tiền bank hơn
+            else if (s.money === worstMoney) {
+                if (s.time > worstTime) isWorse = true; // Dùng nhiều thời gian hơn
+            }
+        }
+        if (isWorse) {
+            worstCorrect = s.correct;
+            worstMoney = s.money;
+            worstTime = s.time;
+            bottomPlayerIndex = i;
+        }
+    }
+
+    const tbody = document.getElementById("statsBody");
+    if (!tbody) return;
+
+    tbody.innerHTML = "";
+
+    for (let i = 0; i < num; i++) {
+        const tr = document.createElement("tr");
+        const s = stats[i] || { correct: 0, total: 0, money: 0, time: 0, vote: 0};
+
+        tr.innerHTML = `
+            <td>${players[i] || ("Player " + (i + 1))}</td>
+            <td>${s.correct} / ${s.total}</td>
+            <td>${(s.money || 0).toLocaleString()}</td>
+            <td>${(s.time || 0).toFixed(2)}s</td>
+            <td>${s.vote || 0}</td>
+        `;
+        if (i === currentPlayer) {
+            tr.classList.add("active-player");
+        }
+
+        // Người bị loại
+        if (config.playerStatus?.[i] === "out") {
+            tr.classList.add("eliminated-player");
+        }
+
+        // Gắn class tô màu
+        if (i === topPlayerIndex) tr.classList.add("top-player");
+        if (i === bottomPlayerIndex) tr.classList.add("bottom-player"); 
+        
+        tbody.appendChild(tr);
+    }
+    
+    document.getElementById("statsUsedQuestion").innerText = config.totalQuestions || 0;
+    document.getElementById("statsCorrectQuestion").innerText = config.totalCorrect || 0;
+    document.getElementById("statsTotalBank").innerText = (config.totalBank || 0).toLocaleString();
+}
+function toggleStatsBoard() {
+    const config = dbCache.weakestlink_config || {};
+    
+    if (config.screen !== "vote") return;
+
+    const show = String(dbCache.showStatsBoard) === "true";
+    const stats = document.getElementById("statsBoard");
+    const main = document.getElementById("mainGameUI");
+    const gameFooter = document.getElementById("gameFooter");
+    const statsFooter = document.getElementById("statsFooter");
+    
+    if (show) {
+        main.style.display = "none";
+        gameFooter.style.display = "none";
+        stats.classList.remove("hidden");
+        statsFooter.style.display = "flex";
+        renderStatsBoard();
+    } else {
+        main.style.display = "block";
+        gameFooter.style.display = "flex";
+        stats.classList.add("hidden");
+        statsFooter.style.display = "none";
+    }
+}
+
+// ===== REALTIME =====
+setInterval(loadDisplay, 100);
+setInterval(updateUIByScreen, 100);
+setInterval(() => {
+    updateChainUI();
+}, 100);
+setInterval(renderFinalDots, 100);
+setInterval(toggleStatsBoard, 100);
+let config = dbCache.weakestlink_config || {};
+
+const num = config.numOfPlayers || 9;
+
+// nếu chưa có stats thì tạo
+if (!config.playerStats) {
+    config.playerStats = Array.from({ length: num }, () => ({
+        correct: 0, total: 0, money: 0, time: 0, vote: 0
+    }));
+}
+const twlChannel = new BroadcastChannel('twl_control');
+    function sendCommand(actionName, payloadData = null) {
+        twlChannel.postMessage({ action: actionName, payload: payloadData });
+    }
+    twlChannel.onmessage = (event) => {
+        const { action, payload } = event.data;
+        
+        if (action === 'SYNC_TIME') {
+            // Cập nhật thẳng vào dbCache. Hàm loadDisplay() (chạy mỗi 100ms) sẽ tự lấy số này vẽ ra UI
+            dbCache.timeLeft = payload; 
+        }
+        
+        if (action === 'SYNC_CHAIN') {
+            dbCache.chain = payload;
+            dbCache.lockChain = Date.now();
+            updateChainUI(); // Ép vẽ lại cột tiền ngay lập tức
+        }
+        
+        if (action === 'SYNC_Q') {
+            dbCache.currentQ = payload;
+            dbCache.lockQ = Date.now();
+            loadDisplay(); // Ép vẽ lại câu hỏi ngay lập tức
+        }
+        if (action === 'SYNC_ROUND') {
+            dbCache.currentRound = payload;
+            dbCache.lockRound = Date.now();
+            loadDisplay(); // Ép vẽ lại câu hỏi ngay lập tức
+        }
+        if (action === 'SYNC_P') {
+            let conf = dbCache.weakestlink_config || {};
+            conf.currentPlayer = payload.current;
+            conf.nextPlayer = payload.next;
+            dbCache.weakestlink_config = conf;
+            dbCache.lockP = Date.now();
+            loadDisplay(); // Ép giao diện vẽ lại tên người chơi ngay lập tức
+        }
+        if (action === 'SYNC_SCREEN') {
+            let conf = dbCache.weakestlink_config || {};
+            conf.screen = payload;
+            dbCache.weakestlink_config = conf;
+            dbCache.showStatsBoard = (payload === 'vote') ? "true" : "false";
+            updateUIByScreen();
+            toggleStatsBoard(); 
+        }
+        if (action === 'SYNC_FINAL_DB') {
+            dbCache.lockChain = Date.now();
+            dbCache.lockQ = Date.now();
+            dbCache.lockRound = Date.now();
+            dbCache.lockP = Date.now();
+            dbCache.leftCorrect = payload.final_score_p1;
+            dbCache.rightCorrect = payload.final_score_p2;
+            dbCache.leftNums = payload.final_q_states_p1;
+            dbCache.rightNums = payload.final_q_states_p2;
+            dbCache.currentPlayer = payload.final_current_player;
+            dbCache.curQPlayer = payload.final_current_turn;
+            dbCache.roundSD = payload.round_sd;
+            dbCache.currentQ = payload.current_q;
+
+            // Ép Controller vẽ lại giao diện tức thời
+            updateUIByScreen();
+            if (typeof renderFinalDots === 'function') renderFinalDots();
+        }
+        if (action === 'SYNC_STATS') {
+            let conf = dbCache.weakestlink_config || {};
+            conf.playerStats = payload;
+            dbCache.weakestlink_config = conf;
+            dbCache.lockStats = Date.now(); // Kích hoạt khóa ngay khi nhận lệnh nội bộ
+            renderStatsBoard(); 
+        }
+    };
+    const titleButtons = document.querySelectorAll('.title-buttons button');
+    titleButtons.forEach((btn, index) => {
+        btn.onclick = () => sendCommand('SELECT_PLAYER', index + 1);
+    });
+
+    const activeAudios = {};
+    function playAudio(fileName, btnElement, volume = 1.0, type = "mp3") {
+        if (btnElement.style.background === "green") {
+            if (activeAudios[fileName]) {
+                activeAudios[fileName].pause();
+                activeAudios[fileName].currentTime = 0;
+                delete activeAudios[fileName];
+            }
+            btnElement.style.background = "";
+            btnElement.style.color = "";
+            return;
+        }
+
+        const audio = new Audio(`Sounds/${fileName}.${type}`);
+        audio.volume = volume;
+        activeAudios[fileName] = audio;
+        
+        btnElement.style.background = "green";
+        btnElement.style.color = "white";
+        
+        audio.play().catch(error => {
+            console.error("Lỗi phát nhạc:", error);
+            btnElement.style.background = "";
+            btnElement.style.color = "";
+            delete activeAudios[fileName];
+        });
+        
+        audio.addEventListener('ended', () => {
+            btnElement.style.background = "";
+            btnElement.style.color = "";
+            delete activeAudios[fileName];
+        });
+    }
+
+    let currentConfigRound = 0;
+
+function saveLocalRounds(conf) {
+    dbCache.weakestlink_config = conf;
+    
+    let players = [];
+    for (let i = 0; i < 9; i++) {
+        players.push({
+            name: conf.playerNames ? conf.playerNames[i] : "",
+            status: conf.playerStatus ? conf.playerStatus[i] : "alive",
+            correct: conf.playerStats && conf.playerStats[i] ? conf.playerStats[i].correct : 0,
+            answered: conf.playerStats && conf.playerStats[i] ? conf.playerStats[i].total : 0,
+            banked: conf.playerStats && conf.playerStats[i] ? conf.playerStats[i].money : 0,
+            total_time: conf.playerStats && conf.playerStats[i] ? conf.playerStats[i].time : 0,
+            vote: conf.playerStats && conf.playerStats[i] ? conf.playerStats[i].vote : 0
+        });
+    }
+    
+    updateDB({
+        num_players: Number(conf.numOfPlayers),
+        auto_bank: Boolean(conf.autoBank),
+        round_bank: Number(conf.bank) || 0,
+        active_player_index: Number(conf.currentPlayer) || 0,
+        current_round: Number(conf.currentRound) || 0,
+        final_max_turn: Number(conf.finalMaxTurn) || 5,
+        final_players: { "1": conf.finalPlayer1 || "", "2": conf.finalPlayer2 || "" },
+        limit_cash: Boolean(conf.limitCash),
+        next_player_index: Number(conf.nextPlayer) || 0,
+        players: players,
+        currency_prefix: String(conf.prefix || ""),
+        rounds_config: conf.rounds,
+        game_phase: String(conf.screen || "game"),
+        currency_suffix: String(conf.suffix || ""),
+        total_bank: Number(conf.totalBank) || 0,
+        first_player: Number(conf.firstPlayerIndex ?? 0),
+        current_chain: Number(dbCache.chain) || 0,
+        final_current_turn: Number(dbCache.curQPlayer) || 0,
+        final_current_player: Number(dbCache.currentPlayer) || 0,
+        current_q: Number(dbCache.currentQ) || 0,
+        final_score_p1: Number(dbCache.leftCorrect) || 0,
+        final_q_states_p1: dbCache.leftNums || [],
+        questions: dbCache.questionsData || {},
+        final_score_p2: Number(dbCache.rightCorrect) || 0,
+        final_q_states_p2: dbCache.rightNums || [],
+        time_left: Number(dbCache.timeLeft) || 0,
+        round_sd: Number(dbCache.roundSD) || 0,
+        show_stats_board: Boolean(dbCache.showStatsBoard) || false
+    });
+}
+</script>
+
+</body>
+</html>

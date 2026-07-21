@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weakest Link</title>
+    <style>
+        body {
+            font-family: "UTM Avo", sans-serif;
+            background: linear-gradient(135deg, #020626 0%, #0d1b9e 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        
+        /* Căn chỉnh logo hiển thị nổi bật */
+        .logo {
+            width: 800px;
+            max-width: 80%;
+            margin-bottom: 0px;
+            /* Tạo một vệt sáng mờ bao quanh logo */
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.45));
+        }
+
+        .menu-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            max-width: 1200px;
+        }
+
+        .menu-btn {
+            padding: 20px 40px;
+            font-size: 32px;
+            font-weight: bold;
+            color: white;
+            background-color: #009dff;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: filter 0.3s, transform 0.2s;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .menu-btn:hover {
+            filter: brightness(1.35);
+            transform: scale(1.1); /* Hiệu ứng nảy nhẹ khi di chuột */
+        }
+
+        .controller-btn { background-color: #00ab28; }
+        .host-btn { background-color: #a200a2; }
+        .question-btn { background-color: #bb0000; } 
+    </style>
+</head>
+<body>
+
+    <img src="Graphics/Logo2.png" alt="Weakest Link Logo" class="logo">
+    
+    <div class="menu-container">
+        <a href="NormalRound.html" class="menu-btn" target="_blank">MÀN HÌNH KHÁN GIẢ</a>
+        <a href="HostTWL.html" class="menu-btn host-btn" target="_blank">MÀN HÌNH HOST</a>
+        <a href="Controller.html" class="menu-btn controller-btn" target="_blank">CONTROLLER</a>
+        <a href="QuestionTWL.html" class="menu-btn question-btn" target="_blank">NHẬP ĐỀ</a>
+    </div>
+
+</body>
+</html>

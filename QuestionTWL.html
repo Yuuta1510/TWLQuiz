@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+<meta charset="UTF-8">
+<title>TWL QUIZ</title>
+
+<style>
+body {
+    font-family: "UTM Avo";
+    font-weight: Bold;
+    background: #111;
+    color: white;
+    text-align: center;
+}
+
+.nav {
+    margin: 0px;
+}
+
+.nav button {
+    padding: 8px 12px;
+    margin: 3px;
+    cursor: pointer;
+}
+
+.page {
+    display: none;
+}
+
+.active {
+    display: block;
+}
+
+.row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 5px;
+    padding-right: 50px;
+}
+
+.row span {
+    width: 80px;
+    text-align: right;
+}
+
+.row input {
+    padding: 8px;
+}
+
+.qInput {
+    width: 70%;
+}
+
+.aInput {
+    width: 20%;
+}
+
+.saveBtn {
+    margin: 20px;
+    padding: 10px 20px;
+    font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>ĐỀ THE WEAKEST LINK</h2>
+
+<button class="saveBtn" onclick="document.getElementById('excelInput').click()">
+    IMPORT EXCEL
+</button>
+<input type="file" id="excelInput" accept=".xlsx,.xls" hidden>
+
+<div class="nav" id="nav"></div>
+<div id="pages"></div>
+
+<button class="saveBtn" onclick="saveData()">SAVE</button>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// ===== CẤU HÌNH SUPABASE =====
+// Lưu ý: Điền URL và KEY thật của dự án Supabase vào đây nếu bạn chưa đưa nó vào file cấu hình chung
+var SUPABASE_URL = window.SUPABASE_URL || "https://wryuxykapnglfuzumuzi.supabase.co";
+var SUPABASE_ANON_KEY = window.SUPABASE_ANON_KEY || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndyeXV4eWthcG5nbGZ1enVtdXppIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQyMTAyMTgsImV4cCI6MjA5OTc4NjIxOH0.U9hyv48uuMKUtCCSYeH4P2cxyAKcgw0aivTML-4Hg4w";
+
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const TOTAL_PAGES = 9;
+
+function getQuestionsPerPage(page) {
+    if (page <= 8) return 36;
+    return 100;
+}
+
+let data = {}; // Khởi tạo rỗng, sẽ được điền từ Supabase
+
+// ===== NAV =====
+const nav = document.getElementById("nav");
+
+for (let i = 1; i <= TOTAL_PAGES; i++) {
+    const btn = document.createElement("button");
+    btn.innerText = "VÒNG " + i;
+    if(i == TOTAL_PAGES) {
+        btn.innerText = "HEAD TO HEAD"
+    }
+    btn.onclick = () => showPage(i);
+    nav.appendChild(btn);
+}
+
+// ===== PAGES =====
+const pagesDiv = document.getElementById("pages");
+
+let globalIndex = 1;
+
+for (let p = 1; p <= TOTAL_PAGES; p++) {
+    const page = document.createElement("div");
+    page.className = "page";
+    page.id = "page" + p;
+
+    const totalQ = getQuestionsPerPage(p);
+
+    for (let i = 1; i <= totalQ; i++) {
+        const row = document.createElement("div");
+        row.className = "row";
+
+        row.innerHTML = `
+            <span>${globalIndex}.</span>
+            <input class="qInput" id="q_${globalIndex}" placeholder="Câu hỏi"
+                oninput="exportCurrentQuestion(${globalIndex})">
+            <input class="aInput" id="a_${globalIndex}" placeholder="Đáp án">
+        `;
+
+        page.appendChild(row);
+        globalIndex++;
+    }
+
+    pagesDiv.appendChild(page);
+}
+
+// ===== LOAD TỪ SUPABASE =====
+async function loadDataFromSupabase() {
+    try {
+        const { data: dbData, error } = await supabaseClient
+            .from('twl_state')
+            .select('questions')
+            .eq('id', 1)
+            .single();
+
+        if (error) throw error;
+
+        if (dbData && dbData.questions) {
+            data = dbData.questions;
+            
+            // Render lên giao diện
+            Object.keys(data).forEach(key => {
+                const q = document.getElementById("q_" + key);
+                const a = document.getElementById("a_" + key);
+
+                if (q) q.value = data[key].q;
+                if (a) a.value = data[key].a;
+            });
+        }
+    } catch (err) {
+        console.error("Lỗi khi tải câu hỏi từ Supabase:", err);
+    }
+}
+
+// ===== SAVE LÊN SUPABASE =====
+async function saveData() {
+    let newData = {};
+    let totalQuestions = globalIndex - 1;
+
+    for (let i = 1; i <= totalQuestions; i++) {
+        const qVal = document.getElementById("q_" + i).value;
+        const aVal = document.getElementById("a_" + i).value;
+
+        if (qVal || aVal) {
+            newData[i] = {
+                q: qVal,
+                a: aVal
+            };
+        }
+    }
+
+    // Đẩy dữ liệu lên cột 'questions' của bảng 'twl_state'
+    const { error } = await supabaseClient
+        .from('twl_state')
+        .update({ questions: newData })
+        .eq('id', 1);
+
+    if (error) {
+        alert("Lỗi khi lưu lên Supabase: " + error.message);
+        console.error(error);
+    } else {
+        data = newData;
+        alert("Đã đồng bộ câu hỏi lên Supabase thành công!");
+    }
+}
+
+// ===== SHOW PAGE =====
+function showPage(p) {
+    document.querySelectorAll(".page").forEach(pg => pg.classList.remove("active"));
+    document.getElementById("page" + p).classList.add("active");
+}
+
+// Giữ lại hoặc sửa lại bằng BroadcastChannel nếu bạn dùng nó cho Controller
+function exportCurrentQuestion(index) {
+    const qVal = document.getElementById("q_" + index).value;
+    const aVal = document.getElementById("a_" + index).value;
+
+    // Nếu màn hình này chạy chung máy với Graphic/Controller, có thể bắn qua RAM
+    // Không dùng localStorage nữa
+    const twlChannel = new BroadcastChannel('twl_control');
+    twlChannel.postMessage({
+        action: 'PREVIEW_QUESTION',
+        payload: { q: qVal, a: aVal, index: index }
+    });
+}
+
+document.getElementById("excelInput").addEventListener("change", handleExcel);
+
+function handleExcel(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = function(evt) {
+        const fileData = new Uint8Array(evt.target.result);
+        const workbook = XLSX.read(fileData, { type: "array" });
+
+        const sheet = workbook.Sheets[workbook.SheetNames[0]];
+        const json = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+
+        importQuestions(json);
+    };
+
+    reader.readAsArrayBuffer(file);
+}
+
+async function importQuestions(sheet) {
+    let mapping = [
+        { start: 3, end: 38 },    // round 1
+        { start: 41, end: 76 },
+        { start: 79, end: 114 },
+        { start: 117, end: 152 },
+        { start: 155, end: 190 },
+        { start: 193, end: 228 },
+        { start: 231, end: 266 },
+        { start: 269, end: 304 },
+        { start: 307, end: 406 }  // head to head
+    ];
+
+    let gIndex = 1;
+    let newData = {};
+
+    mapping.forEach((round) => {
+        for (let row = round.start; row <= round.end; row++) {
+
+            const excelRow = sheet[row - 1]; // vì mảng bắt đầu từ 0
+            if (!excelRow) continue;
+
+            const question = excelRow[1] || ""; // cột B
+            const answer = excelRow[2] || "";   // cột C
+
+            if (question || answer) {
+                newData[gIndex] = {
+                    q: question,
+                    a: answer
+                };
+
+                // update UI luôn
+                const qInput = document.getElementById("q_" + gIndex);
+                const aInput = document.getElementById("a_" + gIndex);
+
+                if (qInput) qInput.value = question;
+                if (aInput) aInput.value = answer;
+            }
+
+            gIndex++;
+        }
+    });
+
+    // Đẩy thẳng file excel đã import lên Supabase
+    const { error } = await supabaseClient
+        .from('twl_state')
+        .update({ questions: newData })
+        .eq('id', 1);
+
+    if (error) {
+        alert("Lỗi khi đẩy Excel lên Supabase: " + error.message);
+        console.error(error);
+    } else {
+        data = newData;
+        alert("Import Excel và đồng bộ lên Database thành công!");
+    }
+}
+
+// INIT
+showPage(1);
+loadDataFromSupabase();
+
+</script>
+</body>
+</html>

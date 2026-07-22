@@ -126,15 +126,15 @@ supabaseClient.channel('custom-all-channel')
 fetchSupabaseState();
 
 const blueSpriteFrames = [];
-const BLUE_TOTAL = 55;
+const BLUE_TOTAL = 25;
 const yellowSpriteFrames = [];
-const YELLOW_TOTAL = 40;
+const YELLOW_TOTAL = 25;
 const greenSpriteFrames = [];
-const GREEN_TOTAL = 50;
+const GREEN_TOTAL = 25;
 const redSpriteFrames = [];
-const RED_TOTAL = 50;
+const RED_TOTAL = 25;
 const blackSpriteFrames = [];
-const BLACK_TOTAL = 45;
+const BLACK_TOTAL = 25;
 for (let i = 0; i < BLUE_TOTAL; i++) {
     const num = String(i).padStart(5, "0");
     const img = new Image();
@@ -214,15 +214,20 @@ function getFinalMaxTurn() {
 }
 function applySprite(barObj, color) {
     let frame = 0;
+    let lastTime = Date.now();
     barObj.isPlayingSprite = true;
     function loop() {
         if (!barObj.isPlayingSprite) return;
-        if(color === "blue") barObj.img.src = blueSpriteFrames[frame].src;
-        else if(color === "yellow") barObj.img.src = yellowSpriteFrames[frame].src;
-        else if(color === "black") barObj.img.src = blackSpriteFrames[frame].src;
-        else if(color === "green") barObj.img.src = greenSpriteFrames[frame].src;
-        else if(color === "red") barObj.img.src = redSpriteFrames[frame].src;
-        frame++;
+        const currentTime = Date.now();
+        if (currentTime - lastTime >= 40) {
+            if(color === "blue") barObj.img.src = blueSpriteFrames[frame].src;
+            else if(color === "yellow") barObj.img.src = yellowSpriteFrames[frame].src;
+            else if(color === "black") barObj.img.src = blackSpriteFrames[frame].src;
+            else if(color === "green") barObj.img.src = greenSpriteFrames[frame].src;
+            else if(color === "red") barObj.img.src = redSpriteFrames[frame].src;
+            frame++;
+            lastTime = currentTime; // Cập nhật lại mốc thời gian sau khi vẽ xong 1 frame
+        }
         if(color === "blue") {
             if (frame < BLUE_TOTAL) {
                 barObj.spriteTimer = requestAnimationFrame(loop);

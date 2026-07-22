@@ -55,7 +55,7 @@ body {
     min-width: 65px;           /* Chiều rộng tối thiểu cho nút */
     padding: 0 12px;           /* Tự giãn rộng ra hai bên theo độ dài của tên */
     height: 40px;
-    font-size: 15px;           /* Giảm nhẹ font một chút để tên dài nhìn cân đối */
+    font-size: 12px;           /* Giảm nhẹ font một chút để tên dài nhìn cân đối */
     font-weight: bold;
     font-family: "UTM Avo", Arial, sans-serif;
     background-color: #e0e0e0; 
@@ -1548,14 +1548,9 @@ if (!config.playerStats) {
 </div>
 
 <script>
-    const twlChannel = supabaseClient.channel('twl_control');
-
+    const twlChannel = new BroadcastChannel('twl_control');
     function sendCommand(actionName, payloadData = null) {
-        twlChannel.send({
-            type: 'broadcast',
-            event: 'game_action',
-            payload: { action: actionName, payload: payloadData }
-        });
+        twlChannel.postMessage({ action: actionName, payload: payloadData });
     }
     twlChannel.onmessage = (event) => {
         const { action, payload } = event.data;

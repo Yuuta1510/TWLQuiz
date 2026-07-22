@@ -1550,8 +1550,14 @@ if (!config.playerStats) {
 <script>
     const twlChannel = supabaseClient.channel('twl_control');
 
-    
-    twlChannel.on('broadcast', { event: 'game_action' }, (event) => {
+    function sendCommand(actionName, payloadData = null) {
+        twlChannel.send({
+            type: 'broadcast',
+            event: 'game_action',
+            payload: { action: actionName, payload: payloadData }
+        });
+    }
+    twlChannel.onmessage = (event) => {
         const { action, payload } = event.data;
         
         if (action === 'SYNC_TIME') {
@@ -1624,20 +1630,7 @@ if (!config.playerStats) {
                 delete activeAudioButtons[payload.fileName];
             }
         }
-    })
-    .subscribe((status) => {
-      // Xác nhận kết nối thành công
-      if (status === 'SUBSCRIBED') {
-          console.log("Controller đã kết nối thành công với Supabase Realtime!");
-      }
-    });
-    function sendCommand(actionName, payloadData = null) {
-        twlChannel.send({
-            type: 'broadcast',
-            event: 'game_action',
-            payload: { action: actionName, payload: payloadData }
-        });
-    }
+    };
     const titleButtons = document.querySelectorAll('.title-buttons button');
     titleButtons.forEach((btn, index) => {
         btn.onclick = () => sendCommand('SELECT_PLAYER', index + 1);

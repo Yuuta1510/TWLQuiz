@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>ULTRA MINIMAL - CLOCK & CHAIN</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body {
+    margin: 0;
+    background: #000; /* Nền đen để dễ Key màu (Chroma Key) trên vMix/OBS */
+    font-family: "UTM Avo", Arial, sans-serif;
+    font-weight: bold;
+    color: white;
+    overflow: hidden; /* Chặn thanh cuộn */
+}
+
+/* ===== KHUNG CHÍNH ===== */
+.container {
+    position: relative;
+    width: 1230px;
+    height: 720px; /* Khung chuẩn 720p để căn góc */
+    margin: 20px auto;
+}
+
+/* ===== ĐỒNG HỒ (CLOCK) ===== */
+.clock-container {
+    position: absolute;
+    top: 35%;
+    left: 15%; /* Nằm ngay sát cạnh trái của cột tiền */
+}
+
+.clock-box {
+    background: #18c018;
+    padding: 20px 65px;
+    border-radius: 7px;
+    font-size: 140px; /* Kích thước to rõ ràng */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid white;
+    box-shadow: 0 0 10px rgba(24, 192, 24, 0.5); /* Thêm hiệu ứng phát sáng nhẹ */
+}
+
+/* ===== CỘT TIỀN (MONEY TREE) ===== */
+.money {
+    width: 25%;
+    height: 110%;
+    position: absolute;
+    top: 0%;
+    right: 22%; 
+    display: flex;
+    flex-direction: column-reverse; /* Đảo ngược để tiền to nằm trên */
+    justify-content: space-between;
+    align-items: center;
+}
+
+.money-item {
+    width: 100%;
+    height: 8%;
+    text-align: center;
+    box-sizing: border-box;
+    padding: 5px 0;
+    border-radius: 40px;
+    font-size: 46px;
+    font-weight: bold;
+    border: 2px solid white;
+    line-height: 1;
+    background: #0d1b9e; 
+}
+
+/* Hộp quỹ chung */
+.bank-box {
+    width: 100%;
+    margin-top: 5px;
+    padding: 12px;
+    border-radius: 15px;
+    border: 2px solid #00e5ff;
+    background: rgba(0, 0, 0, 0.6);
+    text-align: center;
+    box-shadow: 0 0 10px #00e5ff;
+}
+
+.bank-label { font-size: 18px; color: #ffffff; margin-bottom: 5px; }
+.bank-value { font-size: 48px; font-weight: bold; color: #00eeff; }
+
+/* Trạng thái thanh tiền */
+.lightblue { background: #1aa6b7; }
+.orange { background: #e68900; box-shadow: 0 0 15px #e68900; } /* Hiệu ứng sáng cho mốc hiện tại */
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="clock-container" id="clockBox">
+        <span class="clock-box" id="timer"></span>
+    </div>
+
+    <div class="money" id="moneyList"></div>
+</div>
+
+<script>
+var SUPABASE_URL = window.SUPABASE_URL || "https://wryuxykapnglfuzumuzi.supabase.co";
+var SUPABASE_ANON_KEY = window.SUPABASE_ANON_KEY || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndyeXV4eWthcG5nbGZ1enVtdXppIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQyMTAyMTgsImV4cCI6MjA5OTc4NjIxOH0.U9hyv48uuMKUtCCSYeH4P2cxyAKcgw0aivTML-4Hg4w";
+
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+// Giữ lại đúng các trường dữ liệu cần thiết cho Clock và MoneyTree
+let dbCache = {
+    chain: 0,
+    timeLeft: 0,
+    weakestlink_config: {}
+};
+
+function updateDbCache(data) {
+    let now = Date.now();
+
+    if (now - (dbCache.lockChain || 0) > 1500) {
+        dbCache.chain = data.current_chain;
+    }
+    
+    // Xử lý chống giật lùi thời gian
+    let timeDiff = data.time_left - (dbCache.timeLeft || 0);
+    if (!(timeDiff > 0 && timeDiff <= 3)) { 
+        dbCache.timeLeft = data.time_left; 
+    }
+
+    let config = dbCache.weakestlink_config || {};
+    config.numOfPlayers = data.num_players;
+    config.bank = data.round_bank;
+    config.currentRound = data.current_round;
+    config.rounds = data.rounds_config;
+    config.screen = data.game_phase;
+    
+    dbCache.weakestlink_config = config;
+}
+
+async function fetchSupabaseState() {
+    const { data, error } = await supabaseClient.from('twl_state').select('*').eq('id', 1).single();
+    if (data && !error) { 
+        updateDbCache(data);
+        updateChainUI();
+        loadDisplay();
+    }
+}
+
+// Lắng nghe Realtime
+supabaseClient.channel('custom-all-channel')
+  .on('postgres_changes', { event: '*', schema: 'public', table: 'twl_state' }, (payload) => {
+        updateDbCache(payload.new);
+        updateChainUI(); 
+  })
+  .subscribe();
+
+// Lấy dữ liệu lần đầu
+fetchSupabaseState();
+
+// Hàm vẽ lại Cột Tiền (Chain)
+function updateChainUI() {
+    const config = dbCache.weakestlink_config || {};
+    const chain = parseInt(dbCache.chain) || 0;
+    const num = config.numOfPlayers || 9;
+    const bar = document.getElementById("moneyList");
+    
+    if (!bar) return;
+    bar.innerHTML = ""; // Xóa trắng để vẽ lại
+
+    // Vẽ hộp Bank (Quỹ chung)
+    const bank = parseInt(config.bank) || 0;
+    const bankDiv = document.createElement("div");
+    bankDiv.className = "bank-box";
+    bankDiv.innerHTML = `<div class="bank-label">QUỸ CHUNG</div><div class="bank-value">${bank.toLocaleString()}</div>`;
+    bar.appendChild(bankDiv);
+
+    // Vẽ các thanh tiền
+    for (let i = 1; i <= num; i++) {
+        const div = document.createElement("div");
+        div.className = "money-item";
+        
+        // Lấy giá trị tiền cấu hình từ dbCache
+        const values = config.rounds?.[config.currentRound + 1 || 0]?.values || [];
+        div.innerText = values[i] ? values[i].toLocaleString() : i;
+
+        if (i <= chain) div.classList.add("lightblue");
+        else if (i === chain + 1) div.classList.add("orange");
+
+        bar.appendChild(div);
+    }
+}
+
+// Hàm định dạng Giây -> Phút:Giây
+function formatTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return m === 0 ? `:${s.toString().padStart(2,"0")}` : `${m}:${s.toString().padStart(2,"0")}`;
+}
+
+// Hàm hiển thị thời gian Đồng hồ
+function loadDisplay() {
+    const timeLeft = parseInt(dbCache.timeLeft) || 0;
+    const timerEl = document.getElementById("timer");
+    if(timerEl) timerEl.innerText = formatTime(timeLeft);
+}
+
+// Hàm ẩn hiện Giao diện dựa theo trạng thái Game (Final / Vote)
+function updateVisibility() {
+    const screen = (dbCache.weakestlink_config || {}).screen || "game";
+    const clockBox = document.getElementById("clockBox");
+    const moneyList = document.getElementById("moneyList");
+    
+    // Nếu màn hình Vote hoặc Final thì ẩn Đồng hồ
+    if (screen === "vote" || screen === "final") {
+        if (clockBox) clockBox.style.display = "none";
+    } else {
+        if (clockBox) clockBox.style.display = "block";
+    }
+    
+    // Nếu màn hình Final thì ẩn Cột tiền
+    if (screen === "final") {
+        if (moneyList) moneyList.style.display = "none";
+    } else {
+        if (moneyList) moneyList.style.display = "flex";
+    }
+}
+
+// Cho chạy lặp lại nhẹ nhàng
+setInterval(loadDisplay, 100)
+setInterval(() => {
+    updateChainUI();
+}, 100);;
+setInterval(updateVisibility, 100);
+
+// Đồng bộ Realtime độ trễ 0ms qua RAM bằng BroadcastChannel
+const twlChannel = new BroadcastChannel('twl_control');
+twlChannel.onmessage = (event) => {
+    const { action, payload } = event.data;
+    
+    if (action === 'SYNC_TIME') {
+        dbCache.timeLeft = payload; 
+    }
+        
+    if (action === 'SYNC_CHAIN') {
+        dbCache.chain = payload;
+        dbCache.lockChain = Date.now();
+        updateChainUI();
+    }
+    if (action === 'SYNC_SCREEN') {
+        let conf = dbCache.weakestlink_config || {};
+        conf.screen = payload;
+        dbCache.weakestlink_config = conf;
+        updateVisibility();
+    }
+};
+</script>
+
+</body>
+</html>

@@ -232,9 +232,9 @@ setInterval(() => {
 setInterval(updateVisibility, 100);
 
 // Đồng bộ Realtime độ trễ 0ms qua RAM bằng BroadcastChannel
-const twlChannel = new BroadcastChannel('twl_control');
-twlChannel.onmessage = (event) => {
-    const { action, payload } = event.data;
+const twlChannel = supabaseClient.channel('twl_control');
+twlChannel.on('broadcast', { event: 'control_event' }, (event) => {
+    const { action, payload } = event.payload;
     
     if (action === 'SYNC_TIME') {
         dbCache.timeLeft = payload; 
@@ -251,7 +251,12 @@ twlChannel.onmessage = (event) => {
         dbCache.weakestlink_config = conf;
         updateVisibility();
     }
-};
+})
+.subscribe((status) => {
+    if (status === 'SUBSCRIBED') {
+        console.log('Player Monitor đã kết nối thành công với Supabase Realtime!');
+    }
+});
 </script>
 
 </body>

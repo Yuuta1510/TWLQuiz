@@ -1100,7 +1100,11 @@ function playRemoteAudio(fileName, volume, type) {
     // Báo về Controller khi nhạc chạy xong
     audio.addEventListener('ended', () => {
         delete remoteAudios[fileName];
-        twlChannel.postMessage({ action: 'SOUND_ENDED', payload: { fileName } });
+        twlChannel.send({
+            type: 'broadcast',
+            event: 'control_event',
+            payload: { action: 'SOUND_ENDED', payload: { fileName } }
+        });
     });
 }
 
@@ -1131,11 +1135,16 @@ document.addEventListener("keydown", (e) => {
 });
 
 // Lắng nghe tín hiệu không dây từ Controller.html
-const twlChannel = new BroadcastChannel('twl_control');
-twlChannel.onmessage = (event) => {
-    const { action, payload } = event.data;
+const twlChannel = supabaseClient.channel('twl_control');
+twlChannel.on('broadcast', { event: 'control_event' }, (event) => {
+    const { action, payload } = event.payload;
     handleFinalAction(action, payload);
-};
+})
+.subscribe((status) => {
+    if (status === 'SUBSCRIBED') {
+        console.log('Final Graphics đã kết nối thành công với Supabase Realtime!');
+    }
+});
 window.addEventListener("storage", (e) => {
     if (e.key === "weakestlink_config") {
         const config = JSON.parse(e.newValue || "{}");

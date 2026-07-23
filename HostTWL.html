@@ -1017,12 +1017,16 @@ if (!config.playerStats) {
         correct: 0, total: 0, money: 0, time: 0, vote: 0
     }));
 }
-const twlChannel = new BroadcastChannel('twl_control');
+const twlChannel = supabaseClient.channel('twl_control');
     function sendCommand(actionName, payloadData = null) {
-        twlChannel.postMessage({ action: actionName, payload: payloadData });
+        twlChannel.send({
+            type: 'broadcast',
+            event: 'control_event',
+            payload: { action: actionName, payload: payloadData }
+        });
     }
-    twlChannel.onmessage = (event) => {
-        const { action, payload } = event.data;
+    twlChannel.on('broadcast', { event: 'control_event' }, (event) => {
+        const { action, payload } = event.payload;
         
         if (action === 'SYNC_TIME') {
             // Cập nhật thẳng vào dbCache. Hàm loadDisplay() (chạy mỗi 100ms) sẽ tự lấy số này vẽ ra UI
@@ -1086,7 +1090,12 @@ const twlChannel = new BroadcastChannel('twl_control');
             dbCache.lockStats = Date.now(); // Kích hoạt khóa ngay khi nhận lệnh nội bộ
             renderStatsBoard(); 
         }
-    };
+    })
+    .subscribe((status) => {
+        if (status === 'SUBSCRIBED') {
+            console.log('Host đã kết nối thành công với Supabase Realtime!');
+        }
+    });
     const titleButtons = document.querySelectorAll('.title-buttons button');
     titleButtons.forEach((btn, index) => {
         btn.onclick = () => sendCommand('SELECT_PLAYER', index + 1);

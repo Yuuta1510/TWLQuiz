@@ -210,52 +210,62 @@ window.addEventListener("DOMContentLoaded", () => {
 function applySprite(barObj, color) {
     let frame = 0;
     let lastTime = Date.now();
+    
     barObj.isPlayingSprite = true;
+    barObj.targetColor = color; // Gắn nhãn màu hiện tại cho bar để theo dõi
+
     function loop() {
-        if (!barObj.isPlayingSprite) return;
+        // KHÓA BÓNG MA: Nếu lệnh cũ bị tắt ngang hoặc bị đổi màu, dừng ngay lập tức
+        if (!barObj.isPlayingSprite || barObj.targetColor !== color) return;
+
         const currentTime = Date.now();
+        // Chạy với tốc độ 25fps (mỗi 40ms)
         if (currentTime - lastTime >= 40) {
-            if(color === "blue") barObj.img.src = blueSpriteFrames[frame].src;
-            else if(color === "yellow") barObj.img.src = yellowSpriteFrames[frame].src;
-            else if(color === "black") barObj.img.src = blackSpriteFrames[frame].src;
+            if (color === "blue") barObj.img.src = blueSpriteFrames[frame].src;
+            else if (color === "yellow") barObj.img.src = yellowSpriteFrames[frame].src;
+            else if (color === "black") barObj.img.src = blackSpriteFrames[frame].src;
             
             frame++;
-            lastTime = currentTime; // Cập nhật lại mốc thời gian sau khi vẽ xong 1 frame
+            lastTime = currentTime; 
         }
-        if(color === "blue") {
-            if (frame < BLUE_TOTAL) {
-                barObj.spriteTimer = requestAnimationFrame(loop);
-            } else{
-                barObj.isPlayingSprite = false;
-                barObj.img.src = blueSpriteFrames[BLUE_TOTAL - 1].src;
-            }
-        } else if(color === "yellow") {
-            if (frame < YELLOW_TOTAL) {
-                barObj.spriteTimer = requestAnimationFrame(loop);
-            } else{
-                barObj.isPlayingSprite = false;
-                barObj.img.src = yellowSpriteFrames[YELLOW_TOTAL - 1].src;
-            }
-        } else if(color === "black") {
-            if (frame < BLACK_TOTAL) {
-                barObj.spriteTimer = requestAnimationFrame(loop);
-            } else{
-                barObj.isPlayingSprite = false;
-                barObj.img.src = blackSpriteFrames[BLACK_TOTAL - 1].src;
-            }
+
+        // Kiểm tra xem đã chạy hết tổng số frame chưa
+        if (color === "blue") {
+            if (frame < BLUE_TOTAL) barObj.spriteTimer = requestAnimationFrame(loop);
+            else stopSprite(barObj, color);
+        } else if (color === "yellow") {
+            if (frame < YELLOW_TOTAL) barObj.spriteTimer = requestAnimationFrame(loop);
+            else stopSprite(barObj, color);
+        } else if (color === "black") {
+            if (frame < BLACK_TOTAL) barObj.spriteTimer = requestAnimationFrame(loop);
+            else stopSprite(barObj, color);
         }
     }
     loop();
 }
+
 function stopSprite(barObj, color) {
     barObj.isPlayingSprite = false;
-    if(color === "blue") barObj.img.src = blueSpriteFrames[BLUE_TOTAL - 1].src;
-    if(color === "yellow") barObj.img.src = yellowSpriteFrames[YELLOW_TOTAL - 1].src;
-    if(color === "black") barObj.img.src = blackSpriteFrames[BLACK_TOTAL - 1].src;
+    // Gắn cứng frame cuối cùng khi hoạt ảnh kết thúc
+    if (color === "blue") barObj.img.src = blueSpriteFrames[BLUE_TOTAL - 1].src;
+    if (color === "yellow") barObj.img.src = yellowSpriteFrames[YELLOW_TOTAL - 1].src;
+    if (color === "black") barObj.img.src = blackSpriteFrames[BLACK_TOTAL - 1].src;
 }
-function changeColorBar(i, color){
+
+function changeColorBar(i, color) {
+    // 🛡️ LỚP KHIÊN CHỐNG SPAM (QUAN TRỌNG NHẤT):
+    // Nếu bar này ĐÃ ĐƯỢC GẮN đúng cái màu này rồi -> BỎ QUA LUÔN!
+    // Tuyệt đối không hủy vòng lặp, không reset frame về 0.
+    if (bars[i].targetColor === color) {
+        return;
+    }
+
+    // Nếu là lệnh chuyển sang màu mới, thì xóa sạch vết tích cũ đi rồi chạy màu mới
     bars[i].isPlayingSprite = false;
-    cancelAnimationFrame(bars[i].spriteTimer);
+    if (bars[i].spriteTimer) {
+        cancelAnimationFrame(bars[i].spriteTimer);
+    }
+    
     applySprite(bars[i], color);
 }
 function getDefaultRounds() {
@@ -684,11 +694,19 @@ function closeMediaWipe() {
 function nextQuestion() {
     currentQ = Math.min(35, currentQ + 1);
     showQuestion();
-    twlChannel.postMessage({ action: 'SYNC_Q', payload: currentQ });
+    twlChannel.send({
+        type: 'broadcast',
+        event: 'control_event',
+        payload: { action: 'SYNC_Q', payload: currentQ }
+    });
 }
 function previousQuestion() {
     currentQ = Math.max(0, currentQ - 1);
-    twlChannel.postMessage({ action: 'SYNC_Q', payload: currentQ });
+    twlChannel.send({
+        type: 'broadcast',
+        event: 'control_event',
+        payload: { action: 'SYNC_Q', payload: currentQ }
+    });
     showQuestion();
 }
 
@@ -709,7 +727,11 @@ function showTimeBar() {
                 clearInterval(timerInterval);
             }
             //updateDB({ time_left: timeLeft });
-            twlChannel.postMessage({ action: 'SYNC_TIME', payload: timeLeft });
+            twlChannel.send({
+                type: 'broadcast',
+                event: 'control_event',
+                payload: { action: 'SYNC_TIME', payload: timeLeft }
+            });
         }
     }, 1000);
 }
@@ -726,7 +748,11 @@ function addPlayerTime() {
     console.log("Da cong time cho player " + conf.currentPlayer);
     dbCache.weakestlink_config = conf;
     //saveRounds();
-    twlChannel.postMessage({ action: 'SYNC_STATS', payload: conf.playerStats });
+    twlChannel.send({
+        type: 'broadcast',
+        event: 'control_event',
+        payload: { action: 'SYNC_STATS', payload: conf.playerStats }
+    });
     playerTurnStart = performance.now();
 }
 function nextPlayer() {
@@ -745,7 +771,11 @@ function nextPlayer() {
     conf.nextPlayer = nextP;
     dbCache.weakestlink_config = conf;
     saveRounds();
-    twlChannel.postMessage({ action: 'SYNC_P', payload: { current: currentPlayer, next: nextP } });
+    twlChannel.send({
+        type: 'broadcast',
+        event: 'control_event',
+        payload: { action: 'SYNC_P', payload: { current: currentPlayer, next: nextP} }
+    });
 }
 function selectPlayer(player) {
     currentPlayer = player;
@@ -766,7 +796,11 @@ function selectPlayer(player) {
     conf.nextPlayer = nextP;
     dbCache.weakestlink_config = conf;
     //saveRounds();
-    twlChannel.postMessage({ action: 'SYNC_P', payload: { current: currentPlayer, next: nextP } });
+    twlChannel.send({
+        type: 'broadcast',
+        event: 'control_event',
+        payload: { action: 'SYNC_P', payload: { current: currentPlayer, next: nextP} }
+    });
 }
 
 function createBars() {
@@ -885,7 +919,11 @@ function updatePlayerStats(isCorrect) {
     dbCache.weakestlink_config = conf;
     dbCache.lockStats = Date.now();
     saveRounds();
-    twlChannel.postMessage({ action: 'SYNC_STATS', payload: conf.playerStats });
+    twlChannel.send({
+        type: 'broadcast',
+        event: 'control_event',
+        payload: { action: 'SYNC_STATS', payload: conf.playerStats }
+    });
     //saveRounds();
 }
 function wait(ms) {
@@ -1040,7 +1078,11 @@ function handleAction(action, payload) {
                 conf.playerStats[pIndex].vote = (conf.playerStats[pIndex].vote || 0) + 1;
                 dbCache.weakestlink_config = conf;
                 saveRounds();
-                twlChannel.postMessage({ action: 'SYNC_STATS', payload: conf.playerStats });
+                twlChannel.send({
+                    type: 'broadcast',
+                    event: 'control_event',
+                    payload: { action: 'SYNC_STATS', payload: conf.playerStats }
+                });
             }
         } else {
             // Nếu ở màn hình Game bình thường thì chọn người chơi
@@ -1089,8 +1131,16 @@ function handleAction(action, payload) {
             if(chain >= numOfPlayers) chain = numOfPlayers;
             //updateDB({ current_chain: chain });
             saveRounds();
-            twlChannel.postMessage({ action: 'SYNC_STATS', payload: conf.playerStats });
-            twlChannel.postMessage({ action: 'SYNC_CHAIN', payload: chain });
+            twlChannel.send({
+                type: 'broadcast',
+                event: 'control_event',
+                payload: { action: 'SYNC_STATS', payload: conf.playerStats }
+            });
+            twlChannel.send({
+                type: 'broadcast',
+                event: 'control_event',
+                payload: { action: 'SYNC_CHAIN', payload: chain }
+            });
             const maxValue = values[numOfPlayers];
 
             // AUTO BANK
@@ -1109,11 +1159,10 @@ function handleAction(action, payload) {
             }
             if(chain < numOfPlayers) {
                 stopSprite(bars[chain], "blue");
-                changeColorBar(chain + 1, "yellow");
                 bars[chain + 1].div.classList.add("active");
+                if(bars[chain + 1].div.classList.contains("active"))changeColorBar(chain + 1, "yellow");
             } else {
                 bars[chain].div.classList.remove("active");
-                
                 changeColorBar(chain, "blue");
             }
             const newActive = bars[chain + 1].div;
@@ -1132,9 +1181,19 @@ function handleAction(action, payload) {
             bank: conf.bank || 0
         };
         if(chain !== 0) resetBars();
+        bars.forEach((bar, index) => {
+            if (index === 0) return;
+            if (bar.div) {
+                bar.div.classList.remove("active");
+            } else if (bar.classList) {
+                bar.classList.remove("active");
+            }
+            bar.targetColor = "";
+            changeColorBar(index, "blue");
+        });
         setTimeout(() => {
-            changeColorBar(1, "yellow");
             bars[1].div.classList.add("active");
+            if(bars[1].div.classList.contains("active"))changeColorBar(1, "yellow");
         }, 800);
         updatePlayerStats(false);
         wrongAudio.currentTime = 0;
@@ -1143,8 +1202,16 @@ function handleAction(action, payload) {
         chain = 0;
         //updateDB({ current_chain: chain });
         saveRounds();
-        twlChannel.postMessage({ action: 'SYNC_STATS', payload: conf.playerStats });
-        twlChannel.postMessage({ action: 'SYNC_CHAIN', payload: 0 });
+        twlChannel.send({
+            type: 'broadcast',
+            event: 'control_event',
+            payload: { action: 'SYNC_STATS', payload: conf.playerStats }
+        });
+        twlChannel.send({
+            type: 'broadcast',
+            event: 'control_event',
+            payload: { action: 'SYNC_CHAIN', payload: 0 }
+        });
         closeMediaWipe();
     }
     if (action === 'BANK') {
@@ -1177,15 +1244,33 @@ function handleAction(action, payload) {
         dbCache.weakestlink_config = conf;
         dbCache.lockStats = Date.now(); // Kích hoạt khóa bảo vệ
         saveRounds(); // Bắt buộc lưu ngay lập tức
-        twlChannel.postMessage({ action: 'SYNC_STATS', payload: conf.playerStats });
+        twlChannel.send({
+            type: 'broadcast',
+            event: 'control_event',
+            payload: { action: 'SYNC_STATS', payload: conf.playerStats }
+        });
         runChain();
-        twlChannel.postMessage({ action: 'SYNC_CHAIN', payload: 0 });
+        twlChannel.send({
+            type: 'broadcast',
+            event: 'control_event',
+            payload: { action: 'SYNC_CHAIN', payload: 0 }
+        });
+        bars.forEach((bar, index) => {
+            if (index === 0) return;
+            if (bar.div) {
+                bar.div.classList.remove("active");
+            } else if (bar.classList) {
+                bar.classList.remove("active");
+            }
+            bar.targetColor = "";
+            changeColorBar(index, "blue");
+        });
         setTimeout(() => {
             changeColorBar(0, "black");
         }, 400);
         setTimeout(() => {
-            changeColorBar(1, "yellow");
             bars[1].div.classList.add("active");
+            if(bars[1].div.classList.contains("active")) changeColorBar(1, "yellow");
         }, 800);
         quesBarImg.src = "Graphics/QuesBar.png";
     }
@@ -1286,7 +1371,11 @@ function handleAction(action, payload) {
         if (currentRound < roundKeys.length - 1) {
             currentRound++;
             updateDB({current_round: currentRound});
-            twlChannel.postMessage({ action: 'SYNC_ROUND', payload: currentRound });
+            twlChannel.send({
+                type: 'broadcast',
+                event: 'control_event',
+                payload: { action: 'SYNC_ROUND', payload: currentRound }
+            });
         }
         
         currentQ = 0;
@@ -1363,7 +1452,11 @@ function handleAction(action, payload) {
         dbCache.weakestlink_config = conf;
         dbCache.showStatsBoard = true;
         saveRounds();
-        twlChannel.postMessage({ action: 'SYNC_SCREEN', payload: 'vote' });
+        twlChannel.send({
+            type: 'broadcast',
+            event: 'control_event',
+            payload: { action: 'SYNC_SCREEN', payload: 'vote' }
+        });
         isGlobalHidden = true;
         document.body.classList.add("global-hidden");
     }
@@ -1373,7 +1466,11 @@ function handleAction(action, payload) {
         dbCache.weakestlink_config = conf;
         dbCache.showStatsBoard = false;
         saveRounds();
-        twlChannel.postMessage({ action: 'SYNC_SCREEN', payload: 'game' });
+        twlChannel.send({
+            type: 'broadcast',
+            event: 'control_event',
+            payload: { action: 'SYNC_SCREEN', payload: 'game' }
+        });
         isGlobalHidden = false;
         document.body.classList.remove("global-hidden");
     }
@@ -1382,7 +1479,11 @@ function handleAction(action, payload) {
         conf.screen = "final";
         dbCache.weakestlink_config = conf;
         saveRounds();
-        twlChannel.postMessage({ action: 'SYNC_SCREEN', payload: 'final' });
+        twlChannel.send({
+            type: 'broadcast',
+            event: 'control_event',
+            payload: { action: 'SYNC_SCREEN', payload: 'final' }
+        });
         document.body.classList.add("global-hidden");
         saveRounds();
         window.location.href = "FinalRound.html";
@@ -1419,8 +1520,8 @@ function handleAction(action, payload) {
                 bar.style.transition = bar.dataset.origTrans || "";
             });
             if (chain < numOfPlayers) {
-                changeColorBar(chain + 1, "yellow");
                 bars[chain + 1].div.classList.add("active");
+                if(bars[chain + 1].div.classList.contains("active")) changeColorBar(chain + 1, "yellow");
                 if (bars[chain + 1].div) {
                     bars[chain + 1].div.style.transform = "";
                     bars[chain + 1].div.style.bottom = ""; 
@@ -1432,8 +1533,16 @@ function handleAction(action, payload) {
             }
         }, 50);
         saveRounds();
-        twlChannel.postMessage({ action: 'SYNC_STATS', payload: conf.playerStats });
-        twlChannel.postMessage({ action: 'SYNC_CHAIN', payload: chain });
+        twlChannel.send({
+            type: 'broadcast',
+            event: 'control_event',
+            payload: { action: 'SYNC_STATS', payload: conf.playerStats }
+        });
+        twlChannel.send({
+            type: 'broadcast',
+            event: 'control_event',
+            payload: { action: 'SYNC_CHAIN', payload: chain }
+        });
         historySnapshot = null;
     }
     if (action === 'PLAY_SOUND') {
@@ -1461,7 +1570,11 @@ function playRemoteAudio(fileName, volume, type) {
     // Báo về Controller khi nhạc chạy xong
     audio.addEventListener('ended', () => {
         delete remoteAudios[fileName];
-        twlChannel.postMessage({ action: 'SOUND_ENDED', payload: { fileName } });
+        twlChannel.send({
+            type: 'broadcast',
+            event: 'control_event',
+            payload: { action: 'SOUND_ENDED', payload: { fileName } }
+        });
     });
 }
 
@@ -1494,11 +1607,19 @@ document.addEventListener("keydown", (e) => {
 });
 
 // Lắng nghe tín hiệu không dây từ Controller.html
-const twlChannel = new BroadcastChannel('twl_control');
-twlChannel.onmessage = (event) => {
-    const { action, payload } = event.data;
-    handleAction(action, payload);
-};
+const twlChannel = supabaseClient.channel('twl_control');
+
+// Lắng nghe tín hiệu và BẮT BUỘC Subscribe
+twlChannel.on('broadcast', { event: 'control_event' }, (event) => {
+        // Lấy dữ liệu từ event.payload của Supabase
+        const { action, payload } = event.payload;
+        handleAction(action, payload);
+    })
+    .subscribe((status) => {
+        if (status === 'SUBSCRIBED') {
+            console.log('Normal Graphics đã kết nối thành công với Supabase Realtime!');
+        }
+    });
 
 // ==========================================
 // 4. STORAGE VÀ NÚT BẤM PHỤ TRONG conf

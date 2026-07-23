@@ -15,7 +15,7 @@ body {
 
 /* ===== KHUNG CHÍNH ===== */
 .container {
-    position: relative;   /* 🔥 làm mốc */
+    position: relative;
     width: 1230px;
     margin: 20px 0;
     margin-left: 50px;
@@ -1498,7 +1498,7 @@ if (!config.playerStats) {
                 <button onclick="sendCommand('SCREEN_FINAL')">FINAL</button>
             </div>
             <div style="display: flex; gap: 6px; width: 100%;">
-                <button onclick="sendCommand('TOGGLE_TIME')" style="flex: 1;">ẨN TIMEBAR</button>
+                <button onclick="sendCommand('TOGGLE_TIME')" style="flex: 1;">ẨN CLOCK</button>
                 <button onclick="sendCommand('TOGGLE_HIDE')" style="flex: 1;">ẨN UI</button>
             </div>
             <button onclick="toggleLocalConfig()">CONFIG</button>
@@ -1548,12 +1548,16 @@ if (!config.playerStats) {
 </div>
 
 <script>
-    const twlChannel = new BroadcastChannel('twl_control');
+    const twlChannel = supabaseClient.channel('twl_control');
     function sendCommand(actionName, payloadData = null) {
-        twlChannel.postMessage({ action: actionName, payload: payloadData });
+        twlChannel.send({
+            type: 'broadcast',
+            event: 'control_event',
+            payload: { action: actionName, payload: payloadData }
+        });
     }
-    twlChannel.onmessage = (event) => {
-        const { action, payload } = event.data;
+    twlChannel.on('broadcast', { event: 'control_event' }, (event) => {
+            const { action, payload } = event.payload;
         
         if (action === 'SYNC_TIME') {
             // Cập nhật thẳng vào dbCache. Hàm loadDisplay() (chạy mỗi 100ms) sẽ tự lấy số này vẽ ra UI
@@ -1625,7 +1629,13 @@ if (!config.playerStats) {
                 delete activeAudioButtons[payload.fileName];
             }
         }
-    };
+    })
+    .subscribe((status) => {
+        if (status === 'SUBSCRIBED') {
+            console.log('Controller đã kết nối thành công với Supabase Realtime!');
+        }
+    }); // Đóng ngoặc của .subscribe();
+    
     const titleButtons = document.querySelectorAll('.title-buttons button');
     titleButtons.forEach((btn, index) => {
         btn.onclick = () => sendCommand('SELECT_PLAYER', index + 1);

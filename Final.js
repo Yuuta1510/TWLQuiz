@@ -21,7 +21,31 @@ let dbCache = {
 };
 function updateDB(payload) {
     console.log("Đang đẩy dữ liệu lên Supabase:", payload); // XEM TRONG F12
-    
+    if (payload.final_score_p1 !== undefined || 
+        payload.final_q_states_p1 !== undefined || 
+        payload.final_current_player !== undefined ||
+        payload.final_current_turn !== undefined ||
+        payload.current_q !== undefined) {
+        
+        twlChannel.send({
+            type: 'broadcast',
+            event: 'control_event',
+            payload: { 
+                action: 'SYNC_FINAL_DB', 
+                payload: {
+                    // Nếu payload có dữ liệu mới thì lấy, không thì lấy biến hiện tại đang lưu ở Final.js
+                    final_score_p1: payload.final_score_p1 !== undefined ? payload.final_score_p1 : leftCorrect,
+                    final_score_p2: payload.final_score_p2 !== undefined ? payload.final_score_p2 : rightCorrect,
+                    final_q_states_p1: payload.final_q_states_p1 || leftNums,
+                    final_q_states_p2: payload.final_q_states_p2 || rightNums,
+                    final_current_player: payload.final_current_player !== undefined ? payload.final_current_player : (curPlayer + 1),
+                    final_current_turn: payload.final_current_turn !== undefined ? payload.final_current_turn : dbCache.curQPlayer,
+                    round_sd: payload.round_sd !== undefined ? payload.round_sd : roundSD,
+                    current_q: payload.current_q !== undefined ? payload.current_q : currentQ
+                }
+            }
+        });
+    }
     supabaseClient.from('twl_state')
         .update(payload)
         .eq('id', 1)
@@ -106,6 +130,8 @@ async function fetchSupabaseState() {
     const { data, error } = await supabaseClient.from('twl_state').select('*').eq('id', 1).single();
     if (data && !error) {
         updateDbCache(data);
+        if (typeof updateChainUI === 'function') updateChainUI();
+        if (typeof renderFinalDots === 'function') renderFinalDots();
     }
 }
 
@@ -130,9 +156,9 @@ const BLUE_TOTAL = 25;
 const yellowSpriteFrames = [];
 const YELLOW_TOTAL = 25;
 const greenSpriteFrames = [];
-const GREEN_TOTAL = 25;
+const GREEN_TOTAL = 30;
 const redSpriteFrames = [];
-const RED_TOTAL = 25;
+const RED_TOTAL = 30;
 const blackSpriteFrames = [];
 const BLACK_TOTAL = 25;
 for (let i = 0; i < BLUE_TOTAL; i++) {
@@ -206,6 +232,7 @@ let rightNums = dbCache.rightNums || Array(getFinalMaxTurn()).fill(1);
 let leftCorrect = parseInt(dbCache.leftCorrect) || 0;
 let rightCorrect = parseInt(dbCache.rightCorrect) || 0;
 let curPlayer = 0;
+let activeTurnIndex = 0;
 const quesBarImg = document.querySelector("#quesBar img");
 
 function getFinalMaxTurn() {
@@ -219,7 +246,7 @@ function applySprite(barObj, color) {
     function loop() {
         if (!barObj.isPlayingSprite) return;
         const currentTime = Date.now();
-        if (currentTime - lastTime >= 40) {
+        if (currentTime - lastTime >= 30) {
             if(color === "blue") barObj.img.src = blueSpriteFrames[frame].src;
             else if(color === "yellow") barObj.img.src = yellowSpriteFrames[frame].src;
             else if(color === "black") barObj.img.src = blackSpriteFrames[frame].src;
@@ -329,20 +356,27 @@ function updatePlayerState(side, value) {
 
         leftNums[index] = value;
         dbCache.leftNums = leftNums;
-        updateDB({ final_q_states_p1: leftNums });
+        //updateDB({ final_q_states_p1: leftNums });
     } else {
         index = getIndexFromUI(rightCol);
         if (index > getFinalMaxTurn() - 1) return;
 
         rightNums[index] = value;
         dbCache.rightNums = rightNums;
-        updateDB({ final_q_states_p2: rightNums });
+        //updateDB({ final_q_states_p2: rightNums });
     }
 }
 function getActiveSide() {
     if (rightCol.classList.contains("dim")) return "left";
     if (leftCol.classList.contains("dim")) return "right";
     return null;
+}
+function getActiveIndex(side) {
+    const nums = (side === "left") ? leftNums : rightNums;
+    for (let i = 0; i < nums.length; i++) {
+        if (nums[i] === 1) return i;
+    }
+    return getFinalMaxTurn() - 1;
 }
 function getQuestionByIndex(index) {
     const data = dbCache.questionsData || {};
@@ -541,14 +575,8 @@ function renderColumns() {
 }
 
 function hasOnlyNonPlayableBars() {
-    const bars = document.querySelectorAll(".column .bar img");
-    for (let img of bars) {
-        const src = img.src || "";
-        if (src.includes("SpriteBlue2") || src.includes("SpriteYellow2")) {
-            return false;
-        }
-    }
-    return true; 
+    // Nếu cả 2 bên không còn số 1 nào (nghĩa là đã chơi hết thanh bar)
+    return !leftNums.includes(1) && !rightNums.includes(1);
 }
 function getNextBlueBar(column) {
     const bars = column.querySelectorAll(".bar");
@@ -567,16 +595,12 @@ function getNextBlueBar(column) {
 
 function setYellow(bar) {
     if (!bar) return;
-
-    // Nếu thanh cũ đang là Vàng thì trả nó về Xanh (Blue)
     if (activeBar && activeBar.barObj) {
         const oldImg = activeBar.querySelector("img");
         if (oldImg && oldImg.src.includes("Yellow2")) {
             changeColorBar(activeBar.barObj, "blue");
         }
     }
-
-    // Đổi thanh được chọn thành Vàng
     changeColorBar(bar.barObj, "yellow");
     activeBar = bar;
 }
@@ -613,26 +637,22 @@ function updateBlackTextFit() {
     const rightBox = document.querySelector(".column.right .bar:first-child");
 
     if (leftText && leftBox) {
-        fitWidth(leftText, leftBox.offsetWidth);   // ✅ dùng width thật của bar
+        fitWidth(leftText, 250);   // ✅ dùng width thật của bar
     }
 
     if (rightText && rightBox) {
-        fitWidth(rightText, rightBox.offsetWidth); // ✅ dùng width thật của bar
+        fitWidth(rightText, 250); // ✅ dùng width thật của bar
     }
 }
 
 function fitWidth(el, maxWidth) {
-    // reset về font-size gốc trước khi đo lại
-    el.style.transform = "translateY(-50%)";
-    el.style.fontSize = "";
-
-    const computedStyle = window.getComputedStyle(el);
-    let fontSize = parseFloat(computedStyle.fontSize);
-
-    // giảm dần font-size cho tới khi vừa khung
-    while (el.scrollWidth > maxWidth) {
-        fontSize -= 1;
-        el.style.fontSize = fontSize + "px";
+    el.style.whiteSpace = "nowrap";
+    el.style.transformOrigin = "center"; 
+    el.style.scale = "1 1"; 
+    const currentWidth = el.scrollWidth;
+    if (currentWidth > maxWidth) {
+        const scaleRatio = maxWidth / currentWidth;
+        el.style.scale = `${scaleRatio} 1`; 
     }
 }
 
@@ -857,8 +877,10 @@ function handleFinalAction(action, payload) {
                 updateDB({ round_sd: roundSD });
             }
             if (leftNums[lastIndex] !== 1 && rightNums[lastIndex] !== 1) {
-                leftNums.shift(); leftNums.push(1);
-                rightNums.shift(); rightNums.push(1);
+                leftNums.shift();
+                leftNums.push(1);
+                rightNums.shift();
+                rightNums.push(1);
                 updateDB({
                     final_q_states_p1: leftNums,
                     final_q_states_p2: rightNums,
@@ -866,9 +888,20 @@ function handleFinalAction(action, payload) {
             }
             updateDB({ final_current_turn: roundSD });
         }
-        const bar = getNextBlueBar(leftCol); 
-        setYellow(bar);
-        if(init === "H") updateDB({ final_current_turn: getIndexFromUI(leftCol) + 1 });
+        const activeIdx = getActiveIndex("left");
+        activeTurnIndex = activeIdx;
+        let bar;
+        
+        if (init === "H") {
+            // Ở vòng H, có nhiều thanh bar, lấy theo index của mảng
+            bar = leftCol.querySelectorAll(".bar")[activeIdx + 1];
+            updateDB({ final_current_turn: activeIdx + 1 });
+        } else {
+            // Ở vòng S, chỉ có 1 thanh câu hỏi duy nhất luôn nằm ở index 1
+            bar = leftCol.querySelectorAll(".bar")[1];
+        }
+        
+        if (bar) setYellow(bar);
         rightCol.classList.add("dim");
     }
 
@@ -909,9 +942,20 @@ function handleFinalAction(action, payload) {
             }
             updateDB({ final_current_turn: roundSD });
         }
-        const bar = getNextBlueBar(rightCol); 
-        setYellow(bar);
-        if(init === "H") updateDB({ final_current_turn: getIndexFromUI(rightCol) + 1 });
+        const activeIdx = getActiveIndex("right");
+        activeTurnIndex = activeIdx;
+        let bar;
+        
+        if (init === "H") {
+            // Ở vòng H, có nhiều thanh bar, lấy theo index của mảng
+            bar = rightCol.querySelectorAll(".bar")[activeIdx + 1];
+            updateDB({ final_current_turn: activeIdx + 1 });
+        } else {
+            // Ở vòng S, chỉ có 1 thanh câu hỏi duy nhất luôn nằm ở index 1
+            bar = rightCol.querySelectorAll(".bar")[1];
+        }
+        
+        if (bar) setYellow(bar);
         leftCol.classList.add("dim");
     }
     else if (action === 'CORRECT') {
@@ -919,23 +963,24 @@ function handleFinalAction(action, payload) {
         changeActive("green");
         quesBarImg.src = "Graphics/QuesBarGreen.png";
         
-        const side = getActiveSide();
-        let index = 0;
-        if (side === "left") index = getIndexFromUI(leftCol);
-        else if (side === "right") index = getIndexFromUI(rightCol);
+        const side = (curPlayer === 0) ? "left" : "right";
+        const index = activeTurnIndex;
         
-        // 1. KIỂM TRA TRẠNG THÁI CŨ TRƯỚC (Để cộng điểm)
-        const leftNumsLocal = dbCache.leftNums || [];
-        const rightNumsLocal = dbCache.rightNums || [];
-        if (curPlayer === 0 && (leftNumsLocal[index] === 1 || leftNumsLocal[index] === 0)) leftCorrect++;
-        else if (curPlayer === 1 && (rightNumsLocal[index] === 1 || rightNumsLocal[index] === 0)) rightCorrect++;
+        // Tính toán logic thuần túy
+        if (side === "left") {
+            if (leftNums[index] === 1 || leftNums[index] === 0) leftCorrect++;
+            leftNums[index] = 2;
+        } else {
+            if (rightNums[index] === 1 || rightNums[index] === 0) rightCorrect++;
+            rightNums[index] = 2;
+        }
         
-        // 2. BÂY GIỜ MỚI CẬP NHẬT TRẠNG THÁI MỚI VÀO BỘ NHỚ
-        if (side !== null) updatePlayerState(side, 2);
+        // Đẩy lên Database
         updateDB({ 
-            //final_current_turn: index,
             final_score_p1: leftCorrect,
-            final_score_p2: rightCorrect
+            final_score_p2: rightCorrect,
+            final_q_states_p1: leftNums,
+            final_q_states_p2: rightNums
         });
         closeMediaWipe();
     }
@@ -943,20 +988,25 @@ function handleFinalAction(action, payload) {
         wrong.currentTime = 0; wrong.play();
         changeActive("red");
         quesBarImg.src = "Graphics/QuesBarRed.png";
-        const side = getActiveSide();
-        if (side !== null) updatePlayerState(side, 0);
-        let index = 0;
-        if (side === "left") index = getIndexFromUI(leftCol);
-        else if (side === "right") index = getIndexFromUI(rightCol);
         
-        const leftNumsLocal = dbCache.leftNums || [];
-        const rightNumsLocal = dbCache.rightNums || [];
-        if (curPlayer === 0 && leftNumsLocal[index] === 2) leftCorrect--;
-        else if (curPlayer === 1 && rightNumsLocal[index] === 2) rightCorrect--;
+        const side = (curPlayer === 0) ? "left" : "right";
+        const index = activeTurnIndex;
+        
+        // Tính toán logic thuần túy
+        if (side === "left") {
+            if (leftNums[index] === 2) leftCorrect--;
+            leftNums[index] = 0;
+        } else {
+            if (rightNums[index] === 2) rightCorrect--;
+            rightNums[index] = 0;
+        }
+        
+        // Đẩy lên Database
         updateDB({ 
-            //final_current_turn: index,
             final_score_p1: leftCorrect,
-            final_score_p2: rightCorrect
+            final_score_p2: rightCorrect,
+            final_q_states_p1: leftNums,
+            final_q_states_p2: rightNums
         });
         closeMediaWipe();
     }
@@ -970,6 +1020,11 @@ function handleFinalAction(action, payload) {
         quesBarImg.src = "Graphics/QuesBar.png";
         nextQuestion();
         closeMediaWipe();
+        twlChannel.send({
+            type: 'broadcast',
+            event: 'control_event',
+            payload: { action: 'SYNC_Q', payload: currentQ }
+        });
     }
     else if (action === 'FINAL_RESET_COL') {
         const lastIndex = getFinalMaxTurn() - 1;

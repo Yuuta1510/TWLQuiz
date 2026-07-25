@@ -7,7 +7,7 @@
 <style>
 @font-face {
   font-family: "TWLFont";
-  src: url("TWLFont4.ttf") format("truetype");
+  src: url("TWLFont1.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
 }
@@ -45,15 +45,16 @@ html {
 }
 
 #quesBar {
-    top: 75%;
+    top: 76%;
+    left: 50.5%;
     width: clamp(500px, 50vw, 900px);
     transform: translateX(-50%) scale(0);
 }
 
 #timeBar {
-    top: 8%;
-    left: 11%;
-    width: clamp(150px, 20vw, 150px);
+    top: 0%;
+    left: 4%;
+    width: clamp(190px, 20vw, 150px);
 }
 
 .overlay img {
@@ -77,7 +78,7 @@ html {
     line-height: 1;
     color: white;
     overflow: hidden;
-    font-size: 250%;
+    font-size: 270%;
     font-family: "TWLFont";
     z-index: 12;
 }
@@ -108,7 +109,7 @@ html {
 
     color: white;
     font-family: "TWLFont";
-    font-size: 320%;
+    font-size: 380%;
 
     text-align: center;
     transform: translateY(5px);
@@ -116,9 +117,9 @@ html {
 }
 
 #timeBar {
-    top: 8%;
-    left: 11%;
-    width: clamp(150px, 20vw, 150px);
+    top: 8.9%;
+    left: 10.2%;
+    width: clamp(158px, 20vw, 150px);
 
     transform: translateX(-50%) scale(0);
     opacity: 1; /* luôn visible, fade sẽ xử lý riêng */
@@ -143,15 +144,15 @@ html {
 
 .container {
     position: absolute;
-    top: 50%;
-    right: clamp(42px, 4.5vw, 90px);
+    top: 49%;
+    right: 4%;
     transform: translateY(-50%);
     width: clamp(220px, 14vw, 300px);
 
     display: flex;
     flex-direction: column-reverse;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
     z-index: 2;
 }
 
@@ -233,7 +234,7 @@ html {
 
 .bar .label {
     top: 84%;
-    font-size: 150%;
+    font-size: 120%;
     letter-spacing: 0;
 }
 #barc .value,
@@ -374,6 +375,18 @@ html {
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="Normal.js"></script>
-
+<!-- <script>
+function autoAdjustScale() {
+    const pixelRatio = window.devicePixelRatio || 1;
+    if (pixelRatio === 1.25) {
+        document.body.style.zoom = 1;
+        return;
+    }
+    const inverseScale = 1 / pixelRatio;
+    document.body.style.zoom = inverseScale;
+}
+autoAdjustScale();
+window.addEventListener('resize', autoAdjustScale);
+</script> -->
 </body>
 </html>

@@ -130,9 +130,9 @@ fetchSupabaseState();
 const blueSpriteFrames = [];
 const BLUE_TOTAL = 35;
 const yellowSpriteFrames = [];
-const YELLOW_TOTAL = 25;
+const YELLOW_TOTAL = 30;
 const blackSpriteFrames = [];
-const BLACK_TOTAL = 25;
+const BLACK_TOTAL = 30;
 
 for (let i = 0; i < BLUE_TOTAL; i++) {
     const num = String(i).padStart(5, "0");
@@ -220,7 +220,7 @@ function applySprite(barObj, color) {
 
         const currentTime = Date.now();
         // Chạy với tốc độ 25fps (mỗi 40ms)
-        if (currentTime - lastTime >= 40) {
+        if (currentTime - lastTime >= 30) {
             if (color === "blue") barObj.img.src = blueSpriteFrames[frame].src;
             else if (color === "yellow") barObj.img.src = yellowSpriteFrames[frame].src;
             else if (color === "black") barObj.img.src = blackSpriteFrames[frame].src;
@@ -256,7 +256,7 @@ function changeColorBar(i, color) {
     // 🛡️ LỚP KHIÊN CHỐNG SPAM (QUAN TRỌNG NHẤT):
     // Nếu bar này ĐÃ ĐƯỢC GẮN đúng cái màu này rồi -> BỎ QUA LUÔN!
     // Tuyệt đối không hủy vòng lặp, không reset frame về 0.
-    if (bars[i].targetColor === color) {
+    if (bars[i].targetColor === color && color !== "black") {
         return;
     }
 
@@ -1267,6 +1267,7 @@ function handleAction(action, payload) {
         });
         setTimeout(() => {
             changeColorBar(0, "black");
+            console.log("Bar 0 chay hieu ung");
         }, 400);
         setTimeout(() => {
             bars[1].div.classList.add("active");

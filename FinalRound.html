@@ -7,7 +7,13 @@
 <style>
 @font-face {
     font-family: "TWLFont";
-    src: url("TWLFont4.ttf") format("truetype");
+    src: url("TWLFont1.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: "TWLFont2";
+    src: url("TWLFont2.otf") format("opentype");
     font-weight: normal;
     font-style: normal;
 }
@@ -45,11 +51,11 @@ body {
     transform: translateY(6px);
 }
 .left {
-    transform: translateX(-480px);
+    transform: translateX(-260%);
 }
 
 .right {
-    transform: translateX(480px); /* 👈 dịch sang phải */
+    transform: translateX(260%);
 }
 
 /* ===== COLUMN ===== */
@@ -92,7 +98,7 @@ body {
     filter: drop-shadow(0px 0px 8px rgba(0, 0, 0, 1));
 }
 .column .bar:first-child img {
-    width: 120%;
+    width: 115%;
 }
 
 .bar img.pop {
@@ -145,17 +151,17 @@ body {
 .bar .value {
     position: absolute;
     left: 50%;
-    top: 45%;
-    font-size: 42px;
-    font-weight: bold;
+    top: 43%;
+    font-family: "TWLFont2";
+    font-size: 320%;
     transform: translate(-50%, -50%);
     white-space: nowrap;
 }
 
 /* NAME (chữ trong bar Black2.png) */
 .name {
-    top: 25%;
-    font-size: 10px;
+    top: -5%;
+    font-size: 340%;
     font-weight: bold;
 }
 
@@ -207,7 +213,8 @@ body {
     animation: quesFadeOut 0.5s ease forwards;
 }
 #quesBar {
-    top: 75%;
+    top: 76%;
+    left: 50.5%;
     width: clamp(500px, 50vw, 900px);
     transition: opacity 0.5s ease;
 }
@@ -233,7 +240,7 @@ body {
     line-height: 1;
     color: white;
     overflow: hidden;
-    font-size: 36px;
+    font-size: 270%;
     font-family: "TWLFont";
     z-index: 12;
 }
@@ -318,5 +325,18 @@ body {
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="Final.js"></script>
+<!-- <script>
+function autoAdjustScale() {
+    const pixelRatio = window.devicePixelRatio || 1;
+    if (pixelRatio === 1.25) {
+        document.body.style.zoom = 1;
+        return;
+    }
+    const inverseScale = 1 / pixelRatio;
+    document.body.style.zoom = inverseScale;
+}
+autoAdjustScale();
+window.addEventListener('resize', autoAdjustScale);
+</script> -->
 </body>
 </html>

@@ -142,7 +142,7 @@ body {
 
     display: flex;
     flex-direction: column-reverse;
-    justify-content: space-between; /* 🔥 chia đều */
+    justify-content: space-between;
     
     align-items: center;
 }
@@ -212,7 +212,7 @@ body {
 
 .final-bg {
     width: 100%;
-    background: white;   /* 🔥 nền trắng */
+    background: white;
     border: 3px solid white;
     height: 40px;
     display: flex;
@@ -225,7 +225,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 16px; /* 🔥 khoảng cách giữa các block */
+    gap: 16px;
     background: transparent; /* bỏ nền xám */
 }
 
@@ -255,7 +255,7 @@ body {
 }
 
 .player.active {
-    background: red;
+    background: #d88900;
 }
 
 /* SCORE */
@@ -277,7 +277,7 @@ body {
 /* DOTS */
 .dots {
     display: flex;
-    gap: 5px;   /* 🔥 khoảng cách rõ ràng */
+    gap: 5px;
 }
 
 /* CIRCLE */
@@ -1024,6 +1024,9 @@ async function fetchSupabaseState() {
     const { data, error } = await supabaseClient.from('twl_state').select('*').eq('id', 1).single();
     if (data && !error) {
         updateDbCache(data);
+        if (typeof updateChainUI === 'function') updateChainUI();
+        if (typeof renderLocalConfig === 'function') renderLocalConfig();
+        if (typeof renderFinalDots === 'function') renderFinalDots();
     }
 }
 
@@ -1212,32 +1215,58 @@ function loadDisplay() {
     document.getElementById("statsCorrectQuestion").innerText = config.totalCorrect || 0;
     // ===== CẬP NHẬT TÊN VÀ TRẠNG THÁI NÚT THEO TÊN NGƯỜI CHƠI THỰC TẾ =====
     const titleButtons = document.querySelectorAll('.title-buttons button');
-    titleButtons.forEach((btn, index) => {
-        if (index < num) {
-            btn.style.display = "block"; // Hiện nút hợp lệ trong số lượng người chơi
-            btn.innerText = players[index] || ("Player " + (index + 1)); // Đổ tên người chơi vào nút
-            
-            // Đổi màu trực quan dựa trên trạng thái hiện tại của người chơi:
-            if (config.playerStatus && config.playerStatus[index] === "out") {
-                // Người chơi đã bị loại -> Nút tối đi
-                btn.style.background = "#555555";
-                btn.style.color = "#888888";
-                btn.style.borderColor = "#333333";
-            } else if (index === currentPlayer) {
-                // Người chơi đang active trả lời -> Nút sáng nổi bật (Vàng chữ đen, viền đỏ)
-                btn.style.background = "#ffcc00";
-                btn.style.color = "#000000";
-                btn.style.borderColor = "#ff3300";
+    if (config.screen === "final") {
+        // --- CHẾ ĐỘ CHUNG KẾT (FINAL) ---
+        let finalCurrent = Number(dbCache.currentPlayer); // 1 = Trái, 2 = Phải
+        
+        titleButtons.forEach((btn, index) => {
+            if (index === 0 || index === 1) {
+                btn.style.display = "block"; // Chỉ hiện 2 nút
+                btn.innerText = index === 0 ? (config.finalPlayer1 || "PLAYER 1") : (config.finalPlayer2 || "PLAYER 2");
+                
+                // Đổi màu nổi bật cho người chơi đang được chọn ở vòng Final
+                if (index === (finalCurrent - 1)) {
+                    btn.style.background = "#ffcc00";
+                    btn.style.color = "#000000";
+                    btn.style.borderColor = "#ff3300";
+                } else {
+                    btn.style.background = "#e0e0e0";
+                    btn.style.color = "#000000";
+                    btn.style.borderColor = "#0d1b9e";
+                }
             } else {
-                // Người chơi bình thường -> Màu mặc định ban đầu
-                btn.style.background = "#e0e0e0";
-                btn.style.color = "#000000";
-                btn.style.borderColor = "#0d1b9e";
+                btn.style.display = "none"; // Ẩn toàn bộ các nút còn lại (từ nút 3 đến 9)
             }
-        } else {
-            btn.style.display = "none"; // Ẩn các nút thừa nếu số lượng người chơi được cấu hình ít hơn 9
-        }
-    });
+        });
+    } else {
+        // --- CHẾ ĐỘ BÌNH THƯỜNG / VOTE ---
+        titleButtons.forEach((btn, index) => {
+            if (index < num) {
+                btn.style.display = "block"; // Hiện nút hợp lệ trong số lượng người chơi
+                btn.innerText = players[index] || ("Player " + (index + 1)); // Đổ tên người chơi vào nút
+                
+                // Đổi màu trực quan dựa trên trạng thái hiện tại của người chơi:
+                if (config.playerStatus && config.playerStatus[index] === "out") {
+                    // Người chơi đã bị loại -> Nút tối đi
+                    btn.style.background = "#555555";
+                    btn.style.color = "#888888";
+                    btn.style.borderColor = "#333333";
+                } else if (index === currentPlayer) {
+                    // Người chơi đang active trả lời -> Nút sáng nổi bật (Vàng chữ đen, viền đỏ)
+                    btn.style.background = "#ffcc00";
+                    btn.style.color = "#000000";
+                    btn.style.borderColor = "#ff3300";
+                } else {
+                    // Người chơi bình thường -> Màu mặc định ban đầu
+                    btn.style.background = "#e0e0e0";
+                    btn.style.color = "#000000";
+                    btn.style.borderColor = "#0d1b9e";
+                }
+            } else {
+                btn.style.display = "none"; // Ẩn các nút thừa nếu số lượng người chơi được cấu hình ít hơn 9
+            }
+        });
+    }
 }
 function startGraphic() {
     sendCommand('RELOAD_CONFIG'); // Nạp prefix, suffix, danh sách out...
@@ -1903,6 +1932,19 @@ function renderFinalConfigData() {
         alert("Đã lưu Cấu hình Chung kết!");
     };
 }
+</script>
+<script>
+function autoAdjustScale() {
+    const pixelRatio = window.devicePixelRatio || 1;
+    if (pixelRatio === 1.25) {
+        document.body.style.zoom = 1;
+        return;
+    }
+    const inverseScale = 1 / pixelRatio;
+    document.body.style.zoom = inverseScale;
+}
+autoAdjustScale();
+window.addEventListener('resize', autoAdjustScale);
 </script>
 </body>
 </html>

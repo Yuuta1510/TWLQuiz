@@ -15,7 +15,7 @@ body {
 
 /* ===== KHUNG CHÍNH ===== */
 .container {
-    position: relative;   /* 🔥 làm mốc */
+    position: relative; 
     width: 1230px;
     margin: 20px 0;
     margin-left: 50px;
@@ -103,7 +103,7 @@ body {
 
     display: flex;
     flex-direction: column-reverse;
-    justify-content: space-between; /* 🔥 chia đều */
+    justify-content: space-between;
     
     align-items: center;
 }
@@ -173,7 +173,7 @@ body {
 
 .final-bg {
     width: 100%;
-    background: white;   /* 🔥 nền trắng */
+    background: white;
     border: 3px solid white;
     height: 40px;
     display: flex;
@@ -186,7 +186,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 16px; /* 🔥 khoảng cách giữa các block */
+    gap: 16px;
     background: transparent; /* bỏ nền xám */
 }
 
@@ -216,7 +216,7 @@ body {
 }
 
 .player.active {
-    background: red;
+    background: #d88900;
 }
 
 /* SCORE */
@@ -239,7 +239,7 @@ body {
 /* DOTS */
 .dots {
     display: flex;
-    gap: 5px;   /* 🔥 khoảng cách rõ ràng */
+    gap: 5px;
 }
 
 /* CIRCLE */
@@ -766,7 +766,6 @@ function loadDisplay() {
     document.getElementById("statsUsedQuestion").innerText = config.totalQuestions || 0;
     document.getElementById("statsCorrectQuestion").innerText =config.totalCorrect || 0;
 }
-
 function renderFinalDots() {
     const d1 = document.getElementById("dots1");
     const d2 = document.getElementById("dots2");
@@ -853,11 +852,10 @@ function updateUIByScreen() {
     const p1Name = document.getElementById("p1Name");
     const p2Name = document.getElementById("p2Name");
 
-    // reset
     p1.classList.remove("active");
     p2.classList.remove("active");
-
-    if (current === 0) {
+    let finalCurrent = Number(dbCache.currentPlayer);
+    if (finalCurrent === 1) {
         p1.classList.add("active");
         p2.classList.remove("active");
         if (dots1[qIndex]) dots1[qIndex].classList.add("active");
@@ -1185,6 +1183,18 @@ function saveLocalRounds(conf) {
     });
 }
 </script>
-
+<script>
+function autoAdjustScale() {
+    const pixelRatio = window.devicePixelRatio || 1;
+    if (pixelRatio === 1.25) {
+        document.body.style.zoom = 1;
+        return;
+    }
+    const inverseScale = 1 / pixelRatio;
+    document.body.style.zoom = inverseScale;
+}
+autoAdjustScale();
+window.addEventListener('resize', autoAdjustScale);
+</script>
 </body>
 </html>

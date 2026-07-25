@@ -258,6 +258,18 @@ twlChannel.on('broadcast', { event: 'control_event' }, (event) => {
     }
 });
 </script>
-
+<script>
+function autoAdjustScale() {
+    const pixelRatio = window.devicePixelRatio || 1;
+    if (pixelRatio === 1.25) {
+        document.body.style.zoom = 1;
+        return;
+    }
+    const inverseScale = 1 / pixelRatio;
+    document.body.style.zoom = inverseScale;
+}
+autoAdjustScale();
+window.addEventListener('resize', autoAdjustScale);
+</script>
 </body>
 </html>

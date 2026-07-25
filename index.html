@@ -68,6 +68,18 @@
         <a href="Controller.html" class="menu-btn controller-btn" target="_blank">CONTROLLER</a>
         <a href="QuestionTWL.html" class="menu-btn question-btn" target="_blank">NHẬP ĐỀ</a>
     </div>
-
+<script>
+function autoAdjustScale() {
+    const pixelRatio = window.devicePixelRatio || 1;
+    if (pixelRatio === 1.25) {
+        document.body.style.zoom = 1;
+        return;
+    }
+    const inverseScale = 1 / pixelRatio;
+    document.body.style.zoom = inverseScale;
+}
+autoAdjustScale();
+window.addEventListener('resize', autoAdjustScale);
+</script>
 </body>
 </html>
